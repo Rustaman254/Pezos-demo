@@ -1,0 +1,309 @@
+{
+    "activities": [
+        {
+            "activity": "Money Transfer to Kenya",
+            "orderId": "TXN-000543",
+            "date": "23 Dec, 2024",
+            "time": "11:45 AM",
+            "price": "KSh 25,000",
+            "status": "Completed",
+            "statusColor": "text-emerald-600",
+            "service": "M-Pesa"
+        },
+        {
+            "activity": "Airtel Money Payment",
+            "orderId": "TXN-000542",
+            "date": "22 Dec, 2024",
+            "time": "03:20 PM",
+            "price": "TSh 450,000",
+            "status": "Completed",
+            "statusColor": "text-emerald-600",
+            "service": "Airtel Money"
+        },
+        {
+            "activity": "Bank Transfer to Uganda",
+            "orderId": "TXN-000541",
+            "date": "21 Dec, 2024",
+            "time": "09:15 AM",
+            "price": "UGX 1,200,000",
+            "status": "Pending",
+            "statusColor": "text-orange-500",
+            "service": "Bank Transfer"
+        },
+        {
+            "activity": "Received from Rwanda",
+            "orderId": "TXN-000540",
+            "date": "20 Dec, 2024",
+            "time": "02:50 PM",
+            "price": "+RWF 500,000",
+            "status": "Completed",
+            "statusColor": "text-emerald-600",
+            "service": "Mobile Money"
+        },
+        {
+            "activity": "International Transfer",
+            "orderId": "TXN-000539",
+            "date": "19 Dec, 2024",
+            "time": "10:30 AM",
+            "price": "$1,200.00",
+            "status": "Completed",
+            "statusColor": "text-emerald-600",
+            "service": "SWIFT"
+        },
+        {
+            "activity": "Merchant Payment",
+            "orderId": "TXN-000538",
+            "date": "18 Dec, 2024",
+            "time": "04:45 PM",
+            "price": "KSh 12,500",
+            "status": "Completed",
+            "statusColor": "text-emerald-600",
+            "service": "Pezos Gateway"
+        }
+    ],
+    "wallets": [
+        {
+            "currency": "KES",
+            "name": "Kenyan Shilling",
+            "balance": "85,678.00",
+            "limit": "KSh 500,000",
+            "flag": "🇰🇪"
+        },
+        {
+            "currency": "TZS",
+            "name": "Tanzanian Shilling",
+            "balance": "1,245,000.00",
+            "limit": "TSh 10M",
+            "flag": "🇹🇿"
+        },
+        {
+            "currency": "UGX",
+            "name": "Ugandan Shilling",
+            "balance": "4,567,890.00",
+            "limit": "UGX 50M",
+            "flag": "🇺🇬"
+        },
+        {
+            "currency": "RWF",
+            "name": "Rwandan Franc",
+            "balance": "987,650.00",
+            "limit": "RWF 5M",
+            "flag": "🇷🇼"
+        }
+    ],
+    "stats": {
+        "balance": "12,450.32",
+        "balanceChange": "+8.2%",
+        "sent": "8,450.00",
+        "sentChange": "-12.5%",
+        "received": "5,670.25",
+        "receivedChange": "+24.7%"
+    },
+    "team": [
+        {
+            "name": "John Doe",
+            "email": "john@example.com",
+            "role": "Owner",
+            "status": "Active"
+        },
+        {
+            "name": "Sarah Smith",
+            "email": "sarah@example.com",
+            "role": "Admin",
+            "status": "Active"
+        },
+        {
+            "name": "Mike Jones",
+            "email": "mike@example.com",
+            "role": "Developer",
+            "status": "Active"
+        },
+        {
+            "name": "Alice Wang",
+            "email": "alice@example.com",
+            "role": "Finance Clerk",
+            "status": "Active"
+        }
+    ],
+    "beneficiaries": [
+        {
+            "name": "Jane Cooper",
+            "bank": "KCB Bank",
+            "account": "•••• 4421",
+            "avatar": "JC"
+        },
+        {
+            "name": "Robert Fox",
+            "bank": "Equity Bank",
+            "account": "•••• 8829",
+            "avatar": "RF"
+        },
+        {
+            "name": "Esther Howard",
+            "bank": "MTN Mobile Money",
+            "account": "+254 ••• ••• 123",
+            "avatar": "EH"
+        }
+    ],
+    "reports": [
+        {
+            "title": "Monthly Transaction Summary",
+            "date": "Jan 2026",
+            "type": "PDF"
+        },
+        {
+            "title": "Quarterly Tax Report",
+            "date": "Q4 2025",
+            "type": "CSV"
+        },
+        {
+            "title": "Annual Financial Statement",
+            "date": "2025",
+            "type": "PDF"
+        },
+        {
+            "title": "Commission Breakdown",
+            "date": "Dec 2025",
+            "type": "XLSX"
+        },
+        {
+            "title": "Compliance Audit Report",
+            "date": "Nov 2025",
+            "type": "PDF"
+        }
+    ],
+    "analytics": {
+        "monthlyData": [
+            {
+                "month": "Jan",
+                "year": 2025,
+                "revenue": 45000,
+                "expenses": 32000,
+                "inflow": 45000,
+                "outflow": 32000,
+                "userGrowth": 120
+            },
+            {
+                "month": "Feb",
+                "year": 2025,
+                "revenue": 52000,
+                "expenses": 35000,
+                "inflow": 52000,
+                "outflow": 35000,
+                "userGrowth": 145
+            },
+            {
+                "month": "Mar",
+                "year": 2025,
+                "revenue": 48000,
+                "expenses": 42000,
+                "inflow": 48000,
+                "outflow": 42000,
+                "userGrowth": 160
+            },
+            {
+                "month": "Apr",
+                "year": 2025,
+                "revenue": 61000,
+                "expenses": 38000,
+                "inflow": 61000,
+                "outflow": 38000,
+                "userGrowth": 190
+            },
+            {
+                "month": "May",
+                "year": 2025,
+                "revenue": 55000,
+                "expenses": 45000,
+                "inflow": 55000,
+                "outflow": 45000,
+                "userGrowth": 210
+            },
+            {
+                "month": "Jun",
+                "year": 2025,
+                "revenue": 67000,
+                "expenses": 48000,
+                "inflow": 67000,
+                "outflow": 48000,
+                "userGrowth": 240
+            },
+            {
+                "month": "Jul",
+                "year": 2025,
+                "revenue": 72000,
+                "expenses": 53000,
+                "inflow": 72000,
+                "outflow": 53000,
+                "userGrowth": 280
+            },
+            {
+                "month": "Aug",
+                "year": 2025,
+                "revenue": 68000,
+                "expenses": 49000,
+                "inflow": 68000,
+                "outflow": 49000,
+                "userGrowth": 310
+            },
+            {
+                "month": "Sep",
+                "year": 2025,
+                "revenue": 75000,
+                "expenses": 51000,
+                "inflow": 75000,
+                "outflow": 51000,
+                "userGrowth": 350
+            },
+            {
+                "month": "Oct",
+                "year": 2025,
+                "revenue": 82000,
+                "expenses": 54000,
+                "inflow": 82000,
+                "outflow": 54000,
+                "userGrowth": 400
+            },
+            {
+                "month": "Nov",
+                "year": 2025,
+                "revenue": 88000,
+                "expenses": 56000,
+                "inflow": 88000,
+                "outflow": 56000,
+                "userGrowth": 450
+            },
+            {
+                "month": "Dec",
+                "year": 2025,
+                "revenue": 95000,
+                "expenses": 60000,
+                "inflow": 95000,
+                "outflow": 60000,
+                "userGrowth": 510
+            }
+        ],
+        "serviceUsage": [
+            {
+                "service": "M-Pesa",
+                "usage": 45,
+                "fill": "#003b2f"
+            },
+            {
+                "service": "Bank Transfer",
+                "usage": 30,
+                "fill": "#3dfbe2"
+            },
+            {
+                "service": "Airtel Money",
+                "usage": 15,
+                "fill": "#059669"
+            },
+            {
+                "service": "Card",
+                "usage": 10,
+                "fill": "#10b981"
+            }
+        ]
+    }
+}
