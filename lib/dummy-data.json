@@ -147,6 +147,11 @@
     ],
     "reports": [
         {
+            "title": "Financial Statements - Last 30 Days",
+            "date": "Jan 2026",
+            "type": "Financial Statements"
+        },
+        {
             "title": "Monthly Transaction Summary",
             "date": "Jan 2026",
             "type": "PDF"

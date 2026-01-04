@@ -21,6 +21,8 @@ import {
   UsersRound,
   User,
   LifeBuoy,
+  Bell,
+  Settings,
 } from "lucide-react"
 import {
   DropdownMenu,
@@ -34,13 +36,102 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useAuth } from "@/components/auth-provider"
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
+import dummyData from "@/lib/dummy-data.json"
 
 export function Sidebar() {
   const pathname = usePathname()
   const { logout, user } = useAuth()
   const router = useRouter()
   const [searchQuery, setSearchQuery] = useState("")
+  const [searchResults, setSearchResults] = useState<any[]>([])
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
+  const searchRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+        setIsSearchOpen(false)
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
+  }, [])
+
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      setSearchResults([])
+      return
+    }
+
+    const query = searchQuery.toLowerCase()
+    const results = []
+
+    // Search Navigation
+    const navResults = allNavItems
+      .filter(item => item.label.toLowerCase().includes(query))
+      .map(item => ({ type: "Page", title: item.label, subtitle: "Navigate", href: item.href, icon: item.icon }))
+    results.push(...navResults)
+
+    // Search Transactions (Activities)
+    const newData = dummyData as any
+    if (newData.activities) {
+      const txResults = newData.activities
+        .filter((tx: any) =>
+          tx.activity.toLowerCase().includes(query) ||
+          tx.orderId.toLowerCase().includes(query) ||
+          tx.price.toLowerCase().includes(query)
+        )
+        .slice(0, 3)
+        .map((tx: any) => ({
+          type: "Transaction",
+          title: tx.activity,
+          subtitle: `${tx.price} • ${tx.date}`,
+          href: "/transactions", // Ideally deep link
+          icon: CreditCard
+        }))
+      results.push(...txResults)
+    }
+
+    // Search Reports
+    if (newData.reports) {
+      const reportResults = newData.reports
+        .filter((r: any) => r.title.toLowerCase().includes(query))
+        .slice(0, 2)
+        .map((r: any) => ({
+          type: "Report",
+          title: r.title,
+          subtitle: r.date,
+          href: "/reports",
+          icon: FileBarChart
+        }))
+      results.push(...reportResults)
+    }
+
+    // Search Beneficiaries
+    if (newData.beneficiaries) {
+      const benResults = newData.beneficiaries
+        .filter((b: any) => b.name.toLowerCase().includes(query))
+        .slice(0, 2)
+        .map((b: any) => ({
+          type: "Beneficiary",
+          title: b.name,
+          subtitle: b.bank,
+          href: "/beneficiaries",
+          icon: Users
+        }))
+      results.push(...benResults)
+    }
+
+    setSearchResults(results)
+    setIsSearchOpen(true)
+  }, [searchQuery])
+
+  const handleResultClick = (href: string) => {
+    router.push(href)
+    setIsSearchOpen(false)
+    setSearchQuery("")
+  }
 
   const handleLogout = () => {
     logout()
@@ -63,10 +154,6 @@ export function Sidebar() {
     // { href: "/account-settings", label: "Account Settings", icon: User },
   ]
 
-  const navItems = allNavItems.filter(item =>
-    item.label.toLowerCase().includes(searchQuery.toLowerCase())
-  )
-
   const getInitials = (name: string) => {
     if (!name) return "JD"
     return name.split(' ').map(n => n[0]).join('').toUpperCase()
@@ -86,7 +173,7 @@ export function Sidebar() {
       </Link>
 
       {/* Search */}
-      <div className="px-6 mb-6">
+      <div className="px-6 mb-6 relative" ref={searchRef}>
         <div className="relative group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 group-focus-within:text-[#003b2f] transition-colors" />
           <input
@@ -94,15 +181,42 @@ export function Sidebar() {
             placeholder="Search console..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            onFocus={() => { if (searchQuery) setIsSearchOpen(true) }}
             className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-transparent focus:border-gray-100 focus:bg-white rounded-xl text-xs focus:outline-none focus:ring-4 focus:ring-[#003b2f]/5 transition-all font-medium text-gray-900 shadow-sm"
           />
         </div>
+
+        {/* Search Results Dropdown */}
+        {isSearchOpen && searchResults.length > 0 && (
+          <div className="absolute left-6 right-6 top-full mt-2 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200">
+            <div className="max-h-[300px] overflow-y-auto py-2">
+              {searchResults.map((result, i) => (
+                <button
+                  key={i}
+                  onClick={() => handleResultClick(result.href)}
+                  className="w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center gap-3 group transition-colors"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-500 group-hover:bg-[#003b2f] group-hover:text-[#3dfbe2] transition-colors shrink-0">
+                    <result.icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-black text-gray-900 truncate">{result.title}</p>
+                    <div className="flex items-center gap-1.5 mt-0.5">
+                      <span className="text-[9px] font-bold text-[#003b2f] uppercase tracking-widest bg-emerald-50 px-1 rounded">{result.type}</span>
+                      <p className="text-[10px] text-gray-400 truncate font-medium">{result.subtitle}</p>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Navigation */}
       <nav className="flex-1 px-6 overflow-y-auto no-scrollbar flex flex-col">
         <div className="flex-1">
-          {navItems.map((item) => {
+          {allNavItems.map((item) => {
             const Icon = item.icon
             const isActive = pathname === item.href
             return (
@@ -121,11 +235,7 @@ export function Sidebar() {
               </Link>
             )
           })}
-          {navItems.length === 0 && (
-            <div className="text-center py-8 text-gray-400 text-xs">
-              No pages found
-            </div>
-          )}
+          {/* The original `navItems.length === 0` check is removed as `allNavItems` is always populated */}
         </div>
 
         {/* Support at bottom */}

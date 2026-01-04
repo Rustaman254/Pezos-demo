@@ -45,6 +45,38 @@ export default function AnalyticsPage() {
         toast.success(`Filtered: ${label}`)
     }
 
+    const handleExport = () => {
+        if (!filteredData.length) {
+            toast.error("No data to export")
+            return
+        }
+
+        const headers = ["Month", "Year", "Revenue", "Expenses", "Inflow", "Outflow", "User Growth"]
+        const csvContent = [
+            headers.join(","),
+            ...filteredData.map((row: any) => [
+                row.month,
+                row.year,
+                row.revenue,
+                row.expenses,
+                row.inflow,
+                row.outflow,
+                row.userGrowth
+            ].join(","))
+        ].join("\n")
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" })
+        const url = URL.createObjectURL(blob)
+        const link = document.createElement("a")
+        link.href = url
+        link.setAttribute("download", `analytics_export_${format(new Date(), "yyyy-MM-dd")}.csv`)
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+
+        toast.success("Analytics report downloaded successfully")
+    }
+
     return (
         <DashboardLayout>
             <div className="p-8 font-sans space-y-8 bg-gray-50/50 min-h-full animate-in fade-in duration-500">
@@ -119,7 +151,7 @@ export default function AnalyticsPage() {
                         </Popover>
 
                         <Button
-                            onClick={() => toast.success("Generating report for selected period...")}
+                            onClick={handleExport}
                             className="bg-[#003b2f] hover:bg-[#002a21] text-[#3dfbe2] gap-2 h-11 px-6 font-black uppercase tracking-widest shadow-xl shadow-emerald-900/10 transition-all active:scale-95"
                         >
                             <TrendingUp className="w-4 h-4" />
