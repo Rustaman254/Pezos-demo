@@ -1,6 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { useAuth } from "@/components/auth-provider"
 import { TopBanner } from "@/components/top-banner"
 import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"
@@ -16,6 +18,14 @@ import { Calculator } from "@/components/calculator"
 
 export default function Page() {
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false)
+  const { isAuthenticated } = useAuth()
+  const router = useRouter()
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.push("/dashboard")
+    }
+  }, [isAuthenticated, router])
 
   return (
     <main className="min-h-screen bg-[#fcfcfc] font-sans selection:bg-felix-cyan selection:text-felix-dark">

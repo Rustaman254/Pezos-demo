@@ -40,11 +40,11 @@ export function RecentActivities({ title = "Recent Activities", activities = dum
                 <th className="text-left py-4 px-4">
                   <Checkbox className="border-gray-300" />
                 </th>
-                <th className="text-left py-4 px-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Activity</th>
-                <th className="text-left py-4 px-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Order ID</th>
-                <th className="text-left py-4 px-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Date / Time</th>
-                <th className="text-left py-4 px-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Amount</th>
-                <th className="text-left py-4 px-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Status</th>
+                <th className="text-left py-4 px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Activity</th>
+                <th className="text-left py-4 px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Order ID</th>
+                <th className="text-left py-4 px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Date / Time</th>
+                <th className="text-left py-4 px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Amount</th>
+                <th className="text-left py-4 px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Status</th>
                 <th className="py-4 px-4"></th>
               </tr>
             </thead>
@@ -65,11 +65,11 @@ export function RecentActivities({ title = "Recent Activities", activities = dum
                     <p className="text-xs font-bold text-gray-700">{item.date}</p>
                     <p className="text-[10px] font-medium text-gray-400">{item.time}</p>
                   </td>
-                  <td className="py-4 px-4 text-sm font-black text-gray-900">{item.price}</td>
+                  <td className="py-4 px-4 text-sm font-bold text-gray-900">{item.price}</td>
                   <td className="py-4 px-4">
                     <div className="flex items-center gap-2">
                       <div className={`w-1.5 h-1.5 rounded-full ${item.status === 'Completed' ? 'bg-emerald-500' : 'bg-orange-400'}`} />
-                      <span className={`text-[10px] font-black uppercase tracking-widest ${item.statusColor}`}>
+                      <span className={`text-[10px] font-bold uppercase tracking-widest ${item.statusColor}`}>
                         {item.status}
                       </span>
                     </div>

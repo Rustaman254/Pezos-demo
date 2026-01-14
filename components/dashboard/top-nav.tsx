@@ -2,9 +2,15 @@
 
 import { usePathname } from "next/navigation"
 import { useAuth } from "@/components/auth-provider"
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { Button } from "@/components/ui/button"
+import { Menu } from "lucide-react"
+import { Sidebar } from "./sidebar"
+import { useState } from "react"
 
 export function TopNav() {
   const pathname = usePathname()
+  const [isOpen, setIsOpen] = useState(false)
 
   // Extract the current page from the pathname for the breadcrumb
   const getPageName = (path: string) => {
@@ -20,6 +26,17 @@ export function TopNav() {
     <div className="h-16 flex items-center justify-between px-6">
       {/* Left: Breadcrumb */}
       <div className="flex items-center gap-3">
+        <Sheet open={isOpen} onOpenChange={setIsOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="md:hidden -ml-2 text-gray-500 hover:text-gray-900">
+              <Menu className="w-6 h-6" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="p-0 border-r-0 w-[280px]">
+            <Sidebar onNavClick={() => setIsOpen(false)} />
+          </SheetContent>
+        </Sheet>
+
         <div className="flex items-center gap-2 text-sm">
           <span className="text-gray-400 font-medium">Pezos</span>
           <span className="text-gray-300">/</span>

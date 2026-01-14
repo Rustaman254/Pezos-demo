@@ -1,6 +1,7 @@
 import { ArrowRight, Wallet, Send, Download, MoreVertical } from "lucide-react"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import dummyData from "@/lib/dummy-data.json"
+import Link from "next/link"
 
 export function StatCards() {
   const { stats } = dummyData
@@ -18,7 +19,7 @@ export function StatCards() {
                 <Wallet className="w-5 h-5 text-[#3dfbe2]" />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-white/60">My balance</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">My balance</p>
                 <p className="text-xs font-bold text-white/40">Available Funds</p>
               </div>
             </div>
@@ -29,13 +30,13 @@ export function StatCards() {
         </CardHeader>
         <CardContent className="relative z-10">
           <div className="flex items-baseline gap-2 mb-4">
-            <span className="text-3xl font-black tracking-tight">${stats.balance}</span>
-            <span className="text-[10px] bg-[#3dfbe2] text-[#003b2f] px-2 py-0.5 rounded-full font-black">{stats.balanceChange}</span>
+            <span className="text-3xl font-bold tracking-tight">${stats.balance}</span>
+            <span className="text-[10px] bg-[#3dfbe2] text-[#003b2f] px-2 py-0.5 rounded-full font-bold">{stats.balanceChange}</span>
           </div>
-          <button className="flex items-center gap-2 text-xs font-black uppercase tracking-widest hover:gap-3 transition-all text-[#3dfbe2]">
+          <Link href="/wallets" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest hover:gap-3 transition-all text-[#3dfbe2]">
             <span>See details</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </Link>
         </CardContent>
       </Card>
 
@@ -47,7 +48,7 @@ export function StatCards() {
                 <Send className="w-5 h-5 text-[#003b2f]" />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Money Sent</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Money Sent</p>
                 <p className="text-xs font-bold text-gray-300 uppercase">This Month</p>
               </div>
             </div>
@@ -58,13 +59,13 @@ export function StatCards() {
         </CardHeader>
         <CardContent>
           <div className="flex items-baseline gap-2 mb-4">
-            <span className="text-3xl font-black tracking-tight text-gray-900">${stats.sent}</span>
-            <span className="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-black">{stats.sentChange}</span>
+            <span className="text-3xl font-bold tracking-tight text-gray-900">${stats.sent}</span>
+            <span className="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-bold">{stats.sentChange}</span>
           </div>
-          <button className="flex items-center gap-2 text-xs font-black uppercase tracking-widest hover:gap-3 transition-all text-[#003b2f]">
+          <Link href="/financials?tab=payments" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest hover:gap-3 transition-all text-[#003b2f]">
             <span>View transfers</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </Link>
         </CardContent>
       </Card>
 
@@ -76,7 +77,7 @@ export function StatCards() {
                 <Download className="w-5 h-5 text-[#003b2f]" />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Money Received</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Money Received</p>
                 <p className="text-xs font-bold text-gray-300 uppercase">This Month</p>
               </div>
             </div>
@@ -87,13 +88,13 @@ export function StatCards() {
         </CardHeader>
         <CardContent>
           <div className="flex items-baseline gap-2 mb-4">
-            <span className="text-3xl font-black tracking-tight text-gray-900">${stats.received}</span>
-            <span className="text-[10px] bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-black">{stats.receivedChange}</span>
+            <span className="text-3xl font-bold tracking-tight text-gray-900">${stats.received}</span>
+            <span className="text-[10px] bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-bold">{stats.receivedChange}</span>
           </div>
-          <button className="flex items-center gap-2 text-xs font-black uppercase tracking-widest hover:gap-3 transition-all text-[#003b2f]">
+          <Link href="/financials?tab=collections" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest hover:gap-3 transition-all text-[#003b2f]">
             <span>View receipts</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </Link>
         </CardContent>
       </Card>
     </div>

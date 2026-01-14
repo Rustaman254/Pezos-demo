@@ -34,13 +34,20 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useAuth } from "@/components/auth-provider"
 import { useState, useRef, useEffect } from "react"
 import dummyData from "@/lib/dummy-data.json"
+import { cn } from "@/lib/utils"
 
-export function Sidebar() {
+interface SidebarProps {
+  className?: string
+  onNavClick?: () => void
+}
+
+export function Sidebar({ className, onNavClick }: SidebarProps) {
   const pathname = usePathname()
+  const searchParams = useSearchParams()
   const { logout, user } = useAuth()
   const router = useRouter()
   const [searchQuery, setSearchQuery] = useState("")
@@ -141,11 +148,11 @@ export function Sidebar() {
   const allNavItems = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
     { href: "/wallets", label: "Wallets", icon: Wallet },
-    { href: "/payments", label: "Payments", icon: Send },
-    { href: "/collections", label: "Collections", icon: FileText },
-    { href: "/transactions", label: "Transactions", icon: CreditCard },
+    { href: "/financials?tab=payments", label: "Payments", icon: Send },
+    // { href: "/financials?tab=collections", label: "Collections", icon: FileText },
+    // { href: "/financials?tab=transactions", label: "Transactions", icon: CreditCard },
+    // { href: "/financials?tab=settlements", label: "Settlements", icon: ArrowLeftRight },
     { href: "/beneficiaries", label: "Beneficiaries", icon: Users },
-    { href: "/settlements", label: "Settlements", icon: ArrowLeftRight },
     { href: "/analytics", label: "Analytics", icon: BarChart3 },
     { href: "/reports", label: "Reports", icon: FileBarChart },
     // Moved to More Menu
@@ -160,9 +167,9 @@ export function Sidebar() {
   }
 
   return (
-    <div className="w-[280px] h-screen bg-white border-r border-gray-100 flex flex-col font-sans">
+    <div className={cn("w-[280px] h-screen bg-white border-r border-gray-100 flex flex-col font-sans", className)}>
       {/* Logo */}
-      <Link href="/" className="p-8 flex items-center gap-2">
+      <Link href="/" className="p-8 flex items-center gap-2" onClick={onNavClick}>
         <div className="w-12 h-12 rounded-xl bg-[#003b2f] flex items-center justify-center shadow-xl shadow-emerald-900/10 transition-transform hover:scale-105 active:scale-95">
           <div
             className="w-7 h-7 bg-[#3dfbe2] rounded"
@@ -186,6 +193,8 @@ export function Sidebar() {
           />
         </div>
 
+
+
         {/* Search Results Dropdown */}
         {isSearchOpen && searchResults.length > 0 && (
           <div className="absolute left-6 right-6 top-full mt-2 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200">
@@ -200,7 +209,7 @@ export function Sidebar() {
                     <result.icon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-black text-gray-900 truncate">{result.title}</p>
+                    <p className="text-xs font-bold text-gray-900 truncate">{result.title}</p>
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <span className="text-[9px] font-bold text-[#003b2f] uppercase tracking-widest bg-emerald-50 px-1 rounded">{result.type}</span>
                       <p className="text-[10px] text-gray-400 truncate font-medium">{result.subtitle}</p>
@@ -218,11 +227,18 @@ export function Sidebar() {
         <div className="flex-1">
           {allNavItems.map((item) => {
             const Icon = item.icon
-            const isActive = pathname === item.href
+            let isActive = pathname === item.href
+            if (item.href.includes('?')) {
+              const [path, query] = item.href.split('?')
+              const params = new URLSearchParams(query)
+              const tab = params.get('tab')
+              isActive = pathname === path && searchParams.get('tab') === tab
+            }
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={onNavClick}
                 className={`flex items-center gap-3.5 px-4 py-3 rounded-2xl mb-1.5 transition-all group ${isActive
                   ? "bg-[#003b2f] text-[#3dfbe2] shadow-xl shadow-emerald-900/20 active:scale-95"
                   : "hover:bg-gray-50 text-gray-400 hover:text-gray-900"
@@ -242,6 +258,7 @@ export function Sidebar() {
         <div className="mt-auto border-t border-gray-50 pt-6 mb-4">
           <Link
             href="/support"
+            onClick={onNavClick}
             className={`flex items-center gap-3.5 px-4 py-3 rounded-2xl mb-1.5 transition-all group ${pathname === "/support"
               ? "bg-[#003b2f] text-[#3dfbe2] shadow-xl shadow-emerald-900/20 active:scale-95"
               : "hover:bg-gray-50 text-gray-400 hover:text-gray-900"
@@ -265,14 +282,14 @@ export function Sidebar() {
       </nav>
 
       {/* Profile Section */}
-      <div className="p-6">
+      <div className="p-4">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <div className="bg-[#003b2f] rounded-3xl p-5 text-white shadow-2xl shadow-emerald-900/40 flex items-center gap-4 border border-white/5 relative overflow-hidden group hover:scale-[1.02] transition-transform cursor-pointer">
+            <div className="bg-[#003b2f] rounded-3xl p-3 text-white shadow-2xl shadow-emerald-900/40 flex items-center gap-4 border border-white/5 relative overflow-hidden group hover:scale-[1.02] transition-transform cursor-pointer">
               {/* Decorative polish */}
               <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -mr-12 -mt-12 group-hover:bg-white/10 transition-colors" />
 
-              <div className="w-12 h-12 rounded-2xl bg-[#3dfbe2] flex items-center justify-center text-[#003b2f] font-black text-lg shadow-lg border border-white/10 relative z-10">
+              <div className="w-12 h-12 rounded-2xl bg-[#3dfbe2] flex items-center justify-center text-[#003b2f] font-bold text-lg shadow-lg border border-white/10 relative z-10">
                 {getInitials(user?.name)}
               </div>
               <div className="flex-1 min-w-0 relative z-10">
@@ -285,7 +302,7 @@ export function Sidebar() {
             </div>
           </DropdownMenuTrigger>
           <DropdownMenuContent side="right" align="end" className="w-64 p-3 rounded-3xl border-gray-100 shadow-2xl mb-4 ml-4">
-            <DropdownMenuLabel className="text-xs font-black text-gray-400 uppercase tracking-widest px-2 mb-2">My Account</DropdownMenuLabel>
+            <DropdownMenuLabel className="text-xs font-bold text-gray-400 uppercase tracking-widest px-2 mb-2">My Account</DropdownMenuLabel>
             <DropdownMenuItem asChild>
               <Link href="/account-settings" className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 cursor-pointer group">
                 <User className="w-4 h-4 text-gray-400 group-hover:text-[#003b2f] transition-colors" />
@@ -310,7 +327,7 @@ export function Sidebar() {
 
             <DropdownMenuSeparator className="my-2 bg-gray-50" />
 
-            <DropdownMenuLabel className="text-xs font-black text-gray-400 uppercase tracking-widest px-2 mb-2">Organization</DropdownMenuLabel>
+            <DropdownMenuLabel className="text-xs font-bold text-gray-400 uppercase tracking-widest px-2 mb-2">Organization</DropdownMenuLabel>
             <DropdownMenuItem asChild>
               <Link href="/team-roles" className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 cursor-pointer group">
                 <UsersRound className="w-4 h-4 text-gray-400 group-hover:text-[#003b2f] transition-colors" />
