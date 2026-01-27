@@ -4,19 +4,34 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
 import { Calculator } from "./calculator"
 
+import {
+  siWesternunion,
+  siGooglepay,
+  siMoneygram,
+  siPaypal,
+  siWise,
+  siRevolut,
+  siAirtel,
+  siVisa,
+  siMastercard,
+  siApplepay,
+  siSamsungpay,
+  siCashapp,
+} from "simple-icons/icons"
+
 const partners = [
-  { name: "M-Pesa", logo: "/logos/mpesa.jpg" },
-  { name: "Equity Bank", logo: "/logos/equity.jpg" },
-  { name: "KCB", logo: "/logos/kcb.jpg" },
-  { name: "Co-op Bank", logo: "/logos/coop.jpg" },
-  { name: "Airtel Money", logo: "/logos/airtel.jpg" },
-  { name: "T-Kash", logo: "/logos/tkash.jpg" },
-  { name: "Family Bank", logo: "/logos/family.jpg" },
-  { name: "NCBA", logo: "/logos/ncba.jpg" },
-  { name: "Stanbic", logo: "/logos/stanbic.jpg" },
-  { name: "DTB", logo: "/logos/dtb.jpg" },
-  { name: "Absa", logo: "/logos/absa.jpg" },
-  { name: "I&M Bank", logo: "/logos/im.jpg" },
+  { name: "Western Union", icon: siWesternunion },
+  { name: "MoneyGram", icon: siMoneygram },
+  { name: "Google Pay", icon: siGooglepay },
+  { name: "Apple Pay", icon: siApplepay },
+  { name: "PayPal", icon: siPaypal },
+  { name: "Wise", icon: siWise },
+  { name: "Revolut", icon: siRevolut },
+  { name: "Cash App", icon: siCashapp },
+  { name: "Visa", icon: siVisa },
+  { name: "Mastercard", icon: siMastercard },
+  { name: "Samsung Pay", icon: siSamsungpay },
+  { name: "Airtel", icon: siAirtel },
 ]
 
 export function LocationsSection() {
@@ -37,13 +52,16 @@ export function LocationsSection() {
           {partners.map((partner) => (
             <div
               key={partner.name}
-              className="bg-white h-20 rounded-xl flex items-center justify-center p-4 hover:shadow-sm transition-shadow"
+              className="bg-white h-20 rounded-xl flex items-center justify-center p-4 hover:shadow-sm transition-shadow group"
             >
-              <img
-                src={partner.logo || "/placeholder.svg"}
-                alt={`${partner.name} logo`}
-                className="h-10 w-auto object-contain"
-              />
+              <svg
+                role="img"
+                viewBox="0 0 24 24"
+                className="h-8 w-8 fill-slate-500 group-hover:fill-slate-900 transition-colors"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d={partner.icon.path} />
+              </svg>
             </div>
           ))}
         </div>
