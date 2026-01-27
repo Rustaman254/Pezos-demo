@@ -85,7 +85,7 @@
 @theme inline {
   /* Updated font to Lexend to match Felix exactly */
   --font-sans: "Lexend", "Lexend Fallback", sans-serif;
-  --font-serif: "DM Serif Display", "DM Serif Display Fallback", serif;
+  --font-serif: "Lexend", "Lexend Fallback", sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

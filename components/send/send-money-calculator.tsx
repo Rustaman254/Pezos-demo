@@ -4,6 +4,13 @@ import { useState } from "react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { ChevronDown } from "lucide-react"
+import {
+  CreditCardIcon,
+  BuildingLibraryIcon,
+  CurrencyDollarIcon,
+  StarIcon,
+} from "@heroicons/react/24/outline"
+import { paymentMethods } from "@/lib/payment-methods"
 
 interface CountryData {
   name: string
@@ -16,18 +23,26 @@ interface CountryData {
 export function SendMoneyCalculator({ country }: { country: CountryData }) {
   const [amount, setAmount] = useState("100")
   const [phoneNumber, setPhoneNumber] = useState("")
-  const [paymentMethod, setPaymentMethod] = useState("mobile")
+  const [paymentMethod, setPaymentMethod] = useState("mpesa")
   const [showPaymentDropdown, setShowPaymentDropdown] = useState(false)
 
   const sendAmount = Number.parseFloat(amount) || 0
   const receiveAmount = (sendAmount * country.rate).toFixed(2)
   const fee = sendAmount > 0 ? "2.99" : "0.00"
 
-  const paymentMethods = [
-    { id: "mobile", label: "Mobile Money", icon: "📱" },
-    { id: "bank", label: "Bank Account", icon: "🏦" },
-    { id: "cash", label: "Cash Pickup", icon: "💵" },
-  ]
+  // Map icon components for payment methods
+  const iconMap: Record<string, React.ReactNode> = {
+    "Mobile Money": <CreditCardIcon className="w-5 h-5" />,
+    "Bank Transfer": <BuildingLibraryIcon className="w-5 h-5" />,
+    "Payment Gateway": <CreditCardIcon className="w-5 h-5" />,
+    "Digital Wallet": <CurrencyDollarIcon className="w-5 h-5" />,
+    "Money Transfer": <CurrencyDollarIcon className="w-5 h-5" />,
+    "Cash Services": <CurrencyDollarIcon className="w-5 h-5" />,
+    "Bank Services": <BuildingLibraryIcon className="w-5 h-5" />,
+  }
+
+  const selectedPaymentMethod = paymentMethods.find((m) => m.id === paymentMethod)
+  const displayedMethods = paymentMethods.slice(0, 6) // Show top 6 methods
 
   return (
     <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
@@ -88,25 +103,28 @@ export function SendMoneyCalculator({ country }: { country: CountryData }) {
                 className="w-full h-14 px-4 rounded-2xl border-2 border-slate-200 flex items-center justify-between hover:border-felix-cyan transition-colors cursor-pointer bg-white"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-xl">{paymentMethods.find((m) => m.id === paymentMethod)?.icon}</span>
-                  <span className="font-semibold">{paymentMethods.find((m) => m.id === paymentMethod)?.label}</span>
+                  {selectedPaymentMethod && iconMap[selectedPaymentMethod.category]}
+                  <span className="font-semibold">{selectedPaymentMethod?.label}</span>
                 </div>
                 <ChevronDown className={`h-5 w-5 transition-transform ${showPaymentDropdown ? "rotate-180" : ""}`} />
               </button>
 
               {showPaymentDropdown && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl border-2 border-slate-200 shadow-xl z-50 overflow-hidden">
-                  {paymentMethods.map((method) => (
+                <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl border-2 border-slate-200 shadow-xl z-50 overflow-hidden max-h-64 overflow-y-auto">
+                  {displayedMethods.map((method) => (
                     <button
                       key={method.id}
                       onClick={() => {
                         setPaymentMethod(method.id)
                         setShowPaymentDropdown(false)
                       }}
-                      className="w-full px-4 py-3 flex items-center gap-3 hover:bg-slate-50 transition-colors cursor-pointer text-left"
+                      className="w-full px-4 py-3 flex items-center gap-3 hover:bg-slate-50 transition-colors cursor-pointer text-left border-b border-slate-100 last:border-b-0"
                     >
-                      <span className="text-xl">{method.icon}</span>
-                      <span className="font-semibold">{method.label}</span>
+                      {iconMap[method.category]}
+                      <div className="flex-1">
+                        <div className="font-semibold text-slate-900">{method.label}</div>
+                        <div className="text-xs text-slate-500">{method.category}</div>
+                      </div>
                     </button>
                   ))}
                 </div>

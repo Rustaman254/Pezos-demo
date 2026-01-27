@@ -1,12 +1,55 @@
 "use client"
 
-import { useState } from "react"
-import { ChevronDown, MessageCircle } from "lucide-react"
+import { useState, useEffect } from "react"
+import { ChevronDown } from "lucide-react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { StarIcon, EnvelopeIcon } from "@heroicons/react/24/solid"
+import { useAuth } from "@/components/auth-provider"
+import { useCountryStore } from "@/lib/country-store"
+
+const countries = [
+  {
+    code: "ke",
+    name: "Kenya",
+    currency: "KES",
+    exchangeRate: 129.5,
+  },
+  {
+    code: "ug",
+    name: "Uganda",
+    currency: "UGX",
+    exchangeRate: 3750,
+  },
+  {
+    code: "tz",
+    name: "Tanzania",
+    currency: "TZS",
+    exchangeRate: 2500,
+  },
+  {
+    code: "rw",
+    name: "Rwanda",
+    currency: "RWF",
+    exchangeRate: 1300,
+  },
+]
 
 export function Calculator() {
   const [amount, setAmount] = useState("200")
-  const exchangeRate = 129.5
+  const [mounted, setMounted] = useState(false)
+  const { isAuthenticated } = useAuth()
+  const { countryIndex } = useCountryStore()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return null
+  }
+
+  const currentCountry = countries[countryIndex]
 
   return (
     <div className="bg-white rounded-[2rem] p-6 shadow-2xl max-w-md w-full relative z-10">
@@ -14,21 +57,14 @@ export function Calculator() {
       <div className="mb-6">
         <button className="w-full flex items-center justify-between p-3 border rounded-xl hover:border-gray-400 transition-colors">
           <div className="flex items-center gap-3">
-            <div className="w-6 h-6 rounded-full overflow-hidden bg-gray-100 border relative">
-              <svg viewBox="0 0 32 32" className="w-full h-full object-cover">
-                <rect width="32" height="32" fill="black" />
-                <rect y="10" width="32" height="12" fill="white" />
-                <rect y="11" width="32" height="10" fill="#BB0000" />
-                <rect y="21" width="32" height="11" fill="#006600" />
-                <path
-                  d="M16 6 C 16 6, 8 10, 8 16 C 8 22, 16 26, 16 26 C 16 26, 24 22, 24 16 C 24 10, 16 6, 16 6 Z"
-                  fill="#BB0000"
-                  stroke="white"
-                  strokeWidth="0.5"
-                />
-              </svg>
+            <div className="w-6 h-6 rounded-full overflow-hidden bg-gray-100 border relative flex items-center justify-center">
+              <img
+                src={`https://flagicons.lipis.dev/flags/4x3/${currentCountry.code}.svg`}
+                alt={currentCountry.name}
+                className="w-full h-full object-cover"
+              />
             </div>
-            <span className="font-semibold text-slate-800">Send to Kenya</span>
+            <span className="font-semibold text-slate-800">Send to {currentCountry.name}</span>
           </div>
           <ChevronDown className="h-5 w-5 text-gray-500" />
         </button>
@@ -64,19 +100,11 @@ export function Calculator() {
       {/* Promo Box */}
       <div className="bg-felix-lime rounded-xl p-3 mb-2 flex items-center gap-3 relative overflow-hidden">
         <div className="bg-black/10 p-1.5 rounded-lg">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
-              fill="black"
-              stroke="black"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <StarIcon className="w-5 h-5 text-black" />
         </div>
         <div>
           <div className="text-sm font-bold text-black">Promo on your first transaction</div>
-          <div className="text-sm font-medium text-black">1 USD = {exchangeRate} KES</div>
+          <div className="text-sm font-medium text-black">1 USD = {currentCountry.exchangeRate} {currentCountry.currency}</div>
         </div>
       </div>
 
@@ -85,19 +113,18 @@ export function Calculator() {
         <div className="flex justify-between items-center mb-1">
           <span className="text-sm text-gray-500 font-medium">Your beneficiary receives</span>
           <div className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded-full overflow-hidden bg-gray-100 border relative">
-              <svg viewBox="0 0 32 32" className="w-full h-full object-cover">
-                <rect width="32" height="32" fill="black" />
-                <rect y="10" width="32" height="12" fill="white" />
-                <rect y="11" width="32" height="10" fill="#BB0000" />
-                <rect y="21" width="32" height="11" fill="#006600" />
-              </svg>
+            <div className="w-5 h-5 rounded-full overflow-hidden bg-gray-100 border relative flex items-center justify-center">
+              <img
+                src={`https://flagicons.lipis.dev/flags/4x3/${currentCountry.code}.svg`}
+                alt={currentCountry.name}
+                className="w-full h-full object-cover"
+              />
             </div>
-            <span className="font-bold text-slate-800">KES</span>
+            <span className="font-bold text-slate-800">{currentCountry.currency}</span>
           </div>
         </div>
         <div className="text-2xl font-bold text-slate-900">
-          {(Number.parseFloat(amount || "0") * exchangeRate).toLocaleString("en-US", {
+          {(Number.parseFloat(amount || "0") * currentCountry.exchangeRate).toLocaleString("en-US", {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2,
           })}
@@ -140,10 +167,20 @@ export function Calculator() {
         </div>
       </div>
 
-      <Button className="w-full bg-felix-dark hover:bg-felix-dark-hover text-white py-6 text-lg rounded-full font-bold mb-4">
-        <MessageCircle className="mr-2 h-5 w-5" />
-        Start free transfer
-      </Button>
+      {/* Start Transaction Button - Links to login for logged out, dashboard for logged in */}
+      {isAuthenticated ? (
+        <Link href="/dashboard" className="w-full">
+          <Button className="w-full bg-felix-dark hover:bg-felix-dark-hover text-white py-6 text-lg rounded-full font-bold mb-4">
+            Start free transfer
+          </Button>
+        </Link>
+      ) : (
+        <Link href="/login" className="w-full">
+          <Button className="w-full bg-felix-dark hover:bg-felix-dark-hover text-white py-6 text-lg rounded-full font-bold mb-4">
+            Start free transfer
+          </Button>
+        </Link>
+      )}
 
       <div className="text-[10px] text-center text-gray-400 leading-tight px-4">
         *Promoción válida para envíos de hasta $2,300. Al continuar aceptas los{" "}

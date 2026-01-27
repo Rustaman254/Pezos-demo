@@ -1,9 +1,17 @@
 "use client"
 
 import { useState } from "react"
-import { X, Send, Download, Check, ArrowRight } from "lucide-react"
+import { X, Check, ArrowRight } from "lucide-react"
+import {
+  CheckCircleIcon,
+  CreditCardIcon,
+  BuildingLibraryIcon,
+  ArrowDownIcon,
+  ArrowUpIcon,
+} from "@heroicons/react/24/solid"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { paymentMethods } from "@/lib/payment-methods"
 
 interface TransferModalProps {
   isOpen: boolean
@@ -50,9 +58,9 @@ export function TransferModal({ isOpen, onClose, type }: TransferModalProps) {
             <div className="flex items-center gap-4 mb-8">
               <div className="w-14 h-14 rounded-2xl bg-[#003b2f] flex items-center justify-center shadow-lg shadow-emerald-900/10">
                 {type === "send" ? (
-                  <Send className="w-7 h-7 text-[#3dfbe2]" />
+                  <ArrowUpIcon className="w-7 h-7 text-[#3dfbe2]" />
                 ) : (
-                  <Download className="w-7 h-7 text-[#3dfbe2]" />
+                  <ArrowDownIcon className="w-7 h-7 text-[#3dfbe2]" />
                 )}
               </div>
               <div>
@@ -103,16 +111,16 @@ export function TransferModal({ isOpen, onClose, type }: TransferModalProps) {
               <div>
                 <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-3 ml-1">Payment Method</label>
                 <div className="grid grid-cols-2 gap-3">
-                  {["M-Pesa", "Airtel Money", "Bank Transfer", "Wallet"].map((method) => (
+                  {paymentMethods.slice(0, 4).map((method) => (
                     <button
-                      key={method}
-                      onClick={() => setPaymentMethod(method)}
-                      className={`py-3 px-3 rounded-xl text-xs font-black uppercase tracking-wider border transition-all ${paymentMethod === method
+                      key={method.id}
+                      onClick={() => setPaymentMethod(method.id)}
+                      className={`py-3 px-3 rounded-xl text-xs font-black uppercase tracking-wider border transition-all ${paymentMethod === method.id
                           ? "bg-[#003b2f] text-white border-[#003b2f] shadow-lg shadow-emerald-900/20 transform scale-[1.02]"
                           : "bg-white text-gray-500 border-gray-100 hover:border-gray-200 hover:bg-gray-50"
                         }`}
                     >
-                      {method}
+                      {method.label}
                     </button>
                   ))}
                 </div>

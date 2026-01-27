@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 import { Menu } from "lucide-react"
 import { Sidebar } from "./sidebar"
-import { useState } from "react"
+import { useState, Suspense } from "react"
 
 export function TopNav() {
   const pathname = usePathname()
@@ -33,7 +33,9 @@ export function TopNav() {
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="p-0 border-r-0 w-[280px]">
-            <Sidebar onNavClick={() => setIsOpen(false)} />
+            <Suspense fallback={<div className="w-[280px] bg-white border-r border-gray-100" />}>
+              <Sidebar onNavClick={() => setIsOpen(false)} />
+            </Suspense>
           </SheetContent>
         </Sheet>
 
