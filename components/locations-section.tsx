@@ -52,12 +52,12 @@ export function LocationsSection() {
           {partners.map((partner) => (
             <div
               key={partner.name}
-              className="bg-white h-20 rounded-xl flex items-center justify-center p-4 hover:shadow-sm transition-shadow group"
+              className="bg-white h-32 rounded-3xl flex items-center justify-center p-6 hover:shadow-md transition-all group"
             >
               <svg
                 role="img"
                 viewBox="0 0 24 24"
-                className="h-8 w-8 transition-transform group-hover:scale-110"
+                className="h-16 w-16 transition-transform group-hover:scale-110"
                 style={{ fill: `#${partner.icon.hex}` }}
                 xmlns="http://www.w3.org/2000/svg"
               >
