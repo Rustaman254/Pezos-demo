@@ -57,7 +57,8 @@ export function LocationsSection() {
               <svg
                 role="img"
                 viewBox="0 0 24 24"
-                className="h-8 w-8 fill-slate-500 group-hover:fill-slate-900 transition-colors"
+                className="h-8 w-8 transition-transform group-hover:scale-110"
+                style={{ fill: `#${partner.icon.hex}` }}
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path d={partner.icon.path} />

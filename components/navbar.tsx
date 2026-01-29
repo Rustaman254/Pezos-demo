@@ -23,9 +23,9 @@ export function Navbar() {
 
   return (
     <nav
-      className={`flex items-center justify-between px-6 py-4 w-full transition-all duration-300 z-50 ${isSticky
-          ? "fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md shadow-lg"
-          : "bg-white relative"
+      className={`flex items-center justify-between p-6 w-full transition-all duration-300 z-50 ${isSticky
+        ? "fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md shadow-lg"
+        : "bg-white relative"
         }`}
     >
       <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
@@ -34,11 +34,11 @@ export function Navbar() {
             <span className="text-3xl font-black tracking-tighter text-slate-900">Pezos</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+          {/* <div className="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
             <button className="hover:text-black cursor-pointer font-bold text-black">EN</button>
             <span className="text-slate-300">|</span>
             <button className="hover:text-black cursor-pointer text-slate-400 hover:font-bold">ES</button>
-          </div>
+          </div> */}
         </div>
 
         <div className="hidden md:flex items-center gap-8">
@@ -198,13 +198,9 @@ export function Navbar() {
               </div>
             ) : (
               <>
-                <Link href="/login" className="text-sm font-bold text-slate-700 hover:text-felix-dark flex items-center gap-1">
-                  <span>Log in</span>
-                </Link>
-                <Link href="/signup">
-                  <Button className="bg-felix-dark text-white hover:bg-felix-dark-hover font-bold rounded-full px-6 transition-colors shadow-sm flex items-center gap-2">
-                    <span>Sign up</span>
-                    <ArrowRightIcon className="h-4 w-4" />
+                <Link href="/login">
+                  <Button className="bg-[#2bf2f1] text-felix-dark hover:bg-[#2bf2f1]/90 font-bold rounded-full px-6 py-2 transition-colors shadow-sm flex items-center gap-2">
+                    <span>Get Started</span>
                   </Button>
                 </Link>
               </>
