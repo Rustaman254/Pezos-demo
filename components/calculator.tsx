@@ -1,10 +1,10 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { ChevronDown } from "lucide-react"
+import { useState, useEffect, useRef } from "react"
+import { ChevronDown, Check } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { StarIcon, EnvelopeIcon } from "@heroicons/react/24/solid"
+import { StarIcon } from "@heroicons/react/24/solid"
 import { useAuth } from "@/components/auth-provider"
 import { useCountryStore } from "@/lib/country-store"
 
@@ -35,14 +35,55 @@ const countries = [
   },
 ]
 
+const sendingCountries = [
+  {
+    code: "us",
+    name: "United States",
+    dialCode: "+1",
+    placeholder: "201-555-0123"
+  },
+  {
+    code: "ca",
+    name: "Canada",
+    dialCode: "+1",
+    placeholder: "416-555-0123"
+  },
+  {
+    code: "gb",
+    name: "United Kingdom",
+    dialCode: "+44",
+    placeholder: "7700 900077"
+  }
+]
+
 export function Calculator() {
   const [amount, setAmount] = useState("200")
   const [mounted, setMounted] = useState(false)
   const { isAuthenticated } = useAuth()
-  const { countryIndex } = useCountryStore()
+  const { countryIndex, setCountryIndex } = useCountryStore()
+
+  // Dropdown states
+  const [isDestOpen, setIsDestOpen] = useState(false)
+  const [isSendingOpen, setIsSendingOpen] = useState(false)
+  const [sendingCountry, setSendingCountry] = useState(sendingCountries[0])
+
+  const destRef = useRef<HTMLDivElement>(null)
+  const sendingRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     setMounted(true)
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (destRef.current && !destRef.current.contains(event.target as Node)) {
+        setIsDestOpen(false)
+      }
+      if (sendingRef.current && !sendingRef.current.contains(event.target as Node)) {
+        setIsSendingOpen(false)
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
   if (!mounted) {
@@ -54,8 +95,11 @@ export function Calculator() {
   return (
     <div className="bg-white rounded-[2rem] p-6 shadow-2xl max-w-md w-full relative z-10">
       {/* Destination Selector */}
-      <div className="mb-6">
-        <button className="w-full flex items-center justify-between p-3 border rounded-xl hover:border-gray-400 transition-colors">
+      <div className="mb-6 relative" ref={destRef}>
+        <button
+          onClick={() => setIsDestOpen(!isDestOpen)}
+          className="w-full flex items-center justify-between p-3 border rounded-xl hover:border-gray-400 transition-colors"
+        >
           <div className="flex items-center gap-3">
             <div className="w-6 h-6 rounded-full overflow-hidden bg-gray-100 border relative flex items-center justify-center">
               <img
@@ -66,8 +110,38 @@ export function Calculator() {
             </div>
             <span className="font-semibold text-slate-800">Send to {currentCountry.name}</span>
           </div>
-          <ChevronDown className="h-5 w-5 text-gray-500" />
+          <ChevronDown className={`h-5 w-5 text-gray-500 transition-transform ${isDestOpen ? "rotate-180" : ""}`} />
         </button>
+
+        {/* Destination Dropdown */}
+        {isDestOpen && (
+          <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-gray-100 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            {countries.map((country, index) => (
+              <button
+                key={country.code}
+                onClick={() => {
+                  setCountryIndex(index)
+                  setIsDestOpen(false)
+                }}
+                className="w-full flex items-center justify-between p-3 hover:bg-gray-50 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full overflow-hidden bg-gray-100 border relative flex items-center justify-center shrink-0 shadow-sm">
+                    <img
+                      src={`https://flagicons.lipis.dev/flags/4x3/${country.code}.svg`}
+                      alt={country.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <span className="font-medium text-slate-700">{country.name}</span>
+                </div>
+                {countryIndex === index && (
+                  <Check className="h-4 w-4 text-felix-dark" />
+                )}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Sending Amount */}
@@ -75,16 +149,12 @@ export function Calculator() {
         <div className="flex justify-between items-center mb-1">
           <span className="text-sm text-gray-500 font-medium">You send</span>
           <div className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded-full overflow-hidden bg-slate-200">
-              <svg viewBox="0 0 32 32" className="w-full h-full">
-                <rect width="32" height="32" fill="#B22234" />
-                <rect y="3" width="32" height="3" fill="white" />
-                <rect y="9" width="32" height="3" fill="white" />
-                <rect y="15" width="32" height="3" fill="white" />
-                <rect y="21" width="32" height="3" fill="white" />
-                <rect y="27" width="32" height="3" fill="white" />
-                <rect width="14" height="18" fill="#3C3B6E" />
-              </svg>
+            <div className="w-5 h-5 rounded-full overflow-hidden bg-slate-200 relative">
+              <img
+                src={`https://flagicons.lipis.dev/flags/4x3/us.svg`}
+                alt="USD"
+                className="w-full h-full object-cover"
+              />
             </div>
             <span className="font-bold text-slate-800">USD</span>
           </div>
@@ -131,30 +201,61 @@ export function Calculator() {
         </div>
       </div>
 
-      {/* WhatsApp Input */}
-      <div className="mb-6">
+      {/* WhatsApp Input with Country Dropdown */}
+      <div className="mb-6 relative" ref={sendingRef}>
         <label className="block text-sm text-gray-500 font-medium mb-2">Your Whatsapp</label>
-        <div className="flex items-center border rounded-xl overflow-hidden hover:border-gray-400 transition-colors bg-white">
-          <div className="pl-3 pr-2 py-3 bg-gray-50/50 border-r flex items-center gap-2">
-            <div className="w-5 h-4 overflow-hidden rounded-sm">
-              <svg viewBox="0 0 32 20" className="w-full h-full object-cover">
-                <rect width="32" height="20" fill="#B22234" />
-                <rect y="2" width="32" height="2" fill="white" />
-                <rect y="6" width="32" height="2" fill="white" />
-                <rect y="10" width="32" height="2" fill="white" />
-                <rect y="14" width="32" height="2" fill="white" />
-                <rect y="18" width="32" height="2" fill="white" />
-                <rect width="14" height="11" fill="#3C3B6E" />
-              </svg>
+        <div className="flex items-center border rounded-xl overflow-visible hover:border-gray-400 transition-colors bg-white relative">
+          <button
+            onClick={() => setIsSendingOpen(!isSendingOpen)}
+            className="pl-3 pr-2 py-3 bg-gray-50/50 border-r flex items-center gap-2 rounded-l-xl hover:bg-gray-100 transition-colors"
+          >
+            <div className="w-6 h-4 overflow-hidden rounded-sm relative border border-gray-200">
+              <img
+                src={`https://flagicons.lipis.dev/flags/4x3/${sendingCountry.code}.svg`}
+                alt={sendingCountry.name}
+                className="w-full h-full object-cover"
+              />
             </div>
-            <span className="text-sm font-medium text-slate-700">+1</span>
-            <ChevronDown className="h-3 w-3 text-slate-400" />
-          </div>
+            <span className="text-sm font-medium text-slate-700">{sendingCountry.dialCode}</span>
+            <ChevronDown className={`h-3 w-3 text-slate-400 transition-transform ${isSendingOpen ? "rotate-180" : ""}`} />
+          </button>
+
           <input
             type="tel"
-            placeholder="201-555-0123"
-            className="w-full py-3 px-3 outline-none text-slate-900 placeholder:text-slate-300"
+            placeholder={sendingCountry.placeholder}
+            className="w-full py-3 px-3 outline-none text-slate-900 placeholder:text-slate-300 rounded-r-xl"
           />
+
+          {/* Sending Country Dropdown */}
+          {isSendingOpen && (
+            <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-100 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+              {sendingCountries.map((country) => (
+                <button
+                  key={country.code}
+                  onClick={() => {
+                    setSendingCountry(country)
+                    setIsSendingOpen(false)
+                  }}
+                  className="w-full flex items-center gap-3 p-3 hover:bg-gray-50 transition-colors"
+                >
+                  <div className="w-6 h-4 overflow-hidden rounded-sm relative border border-gray-200 shrink-0">
+                    <img
+                      src={`https://flagicons.lipis.dev/flags/4x3/${country.code}.svg`}
+                      alt={country.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="text-left">
+                    <div className="text-sm font-medium text-slate-700">{country.name}</div>
+                    <div className="text-xs text-slate-500">{country.dialCode}</div>
+                  </div>
+                  {sendingCountry.code === country.code && (
+                    <Check className="h-4 w-4 text-felix-dark ml-auto" />
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -167,7 +268,7 @@ export function Calculator() {
         </div>
       </div>
 
-      {/* Start Transaction Button - Links to login for logged out, dashboard for logged in */}
+      {/* Start Transaction Button */}
       {isAuthenticated ? (
         <Link href="/dashboard" className="w-full">
           <Button className="w-full bg-felix-dark hover:bg-felix-dark-hover text-white py-6 text-lg rounded-full font-bold mb-4">

@@ -201,6 +201,7 @@ export function Navbar() {
                 <Link href="/login">
                   <Button className="bg-[#2bf2f1] text-felix-dark hover:bg-[#2bf2f1]/90 font-bold rounded-full px-6 py-2 transition-colors shadow-sm flex items-center gap-2">
                     <span>Get Started</span>
+                    <ArrowRightIcon className="h-4 w-4" />
                   </Button>
                 </Link>
               </>
