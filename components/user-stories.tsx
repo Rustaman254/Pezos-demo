@@ -4,37 +4,37 @@ const stories = [
   {
     name: "Christian R.",
     location: "Nairobi, KE",
-    flag: "🇰🇪",
+    code: "ke",
     image: "/young-black-man-portrait.jpg",
     quote: "We send money to my mom every month without fail.",
   },
   {
-    name: "Jose R.",
-    location: "Mombasa, KE",
-    flag: "🇰🇪",
+    name: "Abebe B.",
+    location: "Addis Ababa, ET",
+    code: "et",
     image: "/smiling-black-man-portrait.jpg",
-    quote: "Very reliable service.",
+    quote: "The fastest way to send money back home to Ethiopia.",
   },
   {
-    name: "Paula and Maria",
-    location: "Kisumu, KE",
-    flag: "🇰🇪",
+    name: "John D.",
+    location: "Lagos, NG",
+    code: "ng",
     image: "/smiling-black-woman.png",
-    quote: "Best rates for M-Pesa.",
+    quote: "Pezos is incredibly reliable for my business transfers.",
   },
   {
     name: "Joselito O.",
-    location: "Nakuru, KE",
-    flag: "🇰🇪",
+    location: "Kampala, UG",
+    code: "ug",
     image: "/young-black-woman-portrait.jpg",
-    quote: "Fast and easy.",
+    quote: "Easy to use, and the rates are always the best.",
   },
   {
     name: "Manolo D.",
-    location: "Eldoret, KE",
-    flag: "🇰🇪",
+    location: "Dar es Salaam, TZ",
+    code: "tz",
     image: "/young-black-man-portrait.jpg",
-    quote: "Great customer support.",
+    quote: "Great customer support and instant transfers.",
   },
 ]
 
@@ -60,8 +60,12 @@ export function UserStories() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
 
             {/* Flag Badge */}
-            <div className="absolute top-4 left-4 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg z-20 border-2 border-white">
-              <span className="text-2xl">{story.flag}</span>
+            <div className="absolute top-4 left-4 w-12 h-12 bg-white rounded-full overflow-hidden flex items-center justify-center shadow-lg z-20 border-2 border-white">
+              <img
+                src={`https://flagicons.lipis.dev/flags/4x3/${story.code}.svg`}
+                alt={story.location}
+                className="w-full h-full object-cover"
+              />
             </div>
 
             {/* Content */}

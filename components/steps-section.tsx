@@ -54,42 +54,28 @@ export function StepsSection({ onOpenCalculator }: StepsSectionProps) {
 
         {/* Country Route Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[#e0ded9] rounded-2xl p-6 flex items-center gap-4 cursor-pointer hover:bg-[#d5d3ce] transition-colors group">
-            <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl shadow-sm group-hover:scale-110 transition-transform">
-              🇰🇪
+          {[
+            { code: "ke", name: "Kenya" },
+            { code: "ug", name: "Uganda" },
+            { code: "tz", name: "Tanzania" },
+            { code: "rw", name: "Rwanda" },
+            { code: "et", name: "Ethiopia" },
+            { code: "ss", name: "South Sudan" },
+          ].map((country) => (
+            <div
+              key={country.code}
+              className="bg-[#e0ded9] rounded-2xl p-6 flex items-center gap-4 cursor-pointer hover:bg-[#d5d3ce] transition-colors group"
+            >
+              <div className="w-10 h-10 bg-white rounded-full overflow-hidden flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                <img
+                  src={`https://flagicons.lipis.dev/flags/4x3/${country.code}.svg`}
+                  alt={country.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-xl font-bold text-slate-900">Send to {country.name}</span>
             </div>
-            <span className="text-xl font-bold text-slate-900">Send to Kenya</span>
-          </div>
-          <div className="bg-[#e0ded9] rounded-2xl p-6 flex items-center gap-4 cursor-pointer hover:bg-[#d5d3ce] transition-colors group">
-            <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl shadow-sm group-hover:scale-110 transition-transform">
-              🇺🇬
-            </div>
-            <span className="text-xl font-bold text-slate-900">Send to Uganda</span>
-          </div>
-          <div className="bg-[#e0ded9] rounded-2xl p-6 flex items-center gap-4 cursor-pointer hover:bg-[#d5d3ce] transition-colors group">
-            <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl shadow-sm group-hover:scale-110 transition-transform">
-              🇹🇿
-            </div>
-            <span className="text-xl font-bold text-slate-900">Send to Tanzania</span>
-          </div>
-          <div className="bg-[#e0ded9] rounded-2xl p-6 flex items-center gap-4 cursor-pointer hover:bg-[#d5d3ce] transition-colors group">
-            <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl shadow-sm group-hover:scale-110 transition-transform">
-              🇷🇼
-            </div>
-            <span className="text-xl font-bold text-slate-900">Send to Rwanda</span>
-          </div>
-          <div className="bg-[#e0ded9] rounded-2xl p-6 flex items-center gap-4 cursor-pointer hover:bg-[#d5d3ce] transition-colors group">
-            <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl shadow-sm group-hover:scale-110 transition-transform">
-              🇪🇹
-            </div>
-            <span className="text-xl font-bold text-slate-900">Send to Ethiopia</span>
-          </div>
-          <div className="bg-[#e0ded9] rounded-2xl p-6 flex items-center gap-4 cursor-pointer hover:bg-[#d5d3ce] transition-colors group">
-            <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl shadow-sm group-hover:scale-110 transition-transform">
-              🇸🇸
-            </div>
-            <span className="text-xl font-bold text-slate-900">Send to South Sudan</span>
-          </div>
+          ))}
         </div>
       </div>
     </section>

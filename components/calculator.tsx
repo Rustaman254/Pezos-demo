@@ -8,59 +8,18 @@ import { StarIcon } from "@heroicons/react/24/solid"
 import { useAuth } from "@/components/auth-provider"
 import { useCountryStore } from "@/lib/country-store"
 
-const countries = [
-  {
-    code: "ke",
-    name: "Kenya",
-    currency: "KES",
-    exchangeRate: 129.5,
-  },
-  {
-    code: "ug",
-    name: "Uganda",
-    currency: "UGX",
-    exchangeRate: 3750,
-  },
-  {
-    code: "tz",
-    name: "Tanzania",
-    currency: "TZS",
-    exchangeRate: 2500,
-  },
-  {
-    code: "rw",
-    name: "Rwanda",
-    currency: "RWF",
-    exchangeRate: 1300,
-  },
-]
-
-const sendingCountries = [
-  {
-    code: "us",
-    name: "United States",
-    dialCode: "+1",
-    placeholder: "201-555-0123"
-  },
-  {
-    code: "ca",
-    name: "Canada",
-    dialCode: "+1",
-    placeholder: "416-555-0123"
-  },
-  {
-    code: "gb",
-    name: "United Kingdom",
-    dialCode: "+44",
-    placeholder: "7700 900077"
-  }
-]
-
 export function Calculator() {
   const [amount, setAmount] = useState("200")
   const [mounted, setMounted] = useState(false)
   const { isAuthenticated } = useAuth()
-  const { countryIndex, setCountryIndex } = useCountryStore()
+  const {
+    countryIndex,
+    setCountryIndex,
+    destCountries,
+    sendingCountries,
+    fetchDestCountries,
+    fetchSendingCountries
+  } = useCountryStore()
 
   // Dropdown states
   const [isDestOpen, setIsDestOpen] = useState(false)
@@ -72,6 +31,8 @@ export function Calculator() {
 
   useEffect(() => {
     setMounted(true)
+    fetchDestCountries()
+    fetchSendingCountries()
 
     const handleClickOutside = (event: MouseEvent) => {
       if (destRef.current && !destRef.current.contains(event.target as Node)) {
@@ -84,13 +45,21 @@ export function Calculator() {
 
     document.addEventListener("mousedown", handleClickOutside)
     return () => document.removeEventListener("mousedown", handleClickOutside)
-  }, [])
+  }, [fetchDestCountries, fetchSendingCountries])
+
+  // Update sendingCountry if the list loads and current selection is stale or default
+  useEffect(() => {
+    if (sendingCountries.length > 0 && (!sendingCountry || !sendingCountries.find(c => c.code === sendingCountry.code))) {
+      setSendingCountry(sendingCountries[0])
+    }
+  }, [sendingCountries, sendingCountry])
 
   if (!mounted) {
     return null
   }
 
-  const currentCountry = countries[countryIndex]
+  // Ensure safe access to currentCountry in case index is out of bounds
+  const currentCountry = destCountries[countryIndex] || destCountries[0] || { code: 'ke', name: 'Kenya', exchangeRate: 129.5, currency: 'KES' }
 
   return (
     <div className="bg-white rounded-[2rem] p-6 shadow-2xl max-w-md w-full relative z-10">
@@ -108,15 +77,15 @@ export function Calculator() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <span className="font-semibold text-slate-800">Send to {currentCountry.name}</span>
+            <span className="font-semibold text-slate-800">Send to {currentCountry.name} ({currentCountry.code?.toUpperCase()})</span>
           </div>
           <ChevronDown className={`h-5 w-5 text-gray-500 transition-transform ${isDestOpen ? "rotate-180" : ""}`} />
         </button>
 
         {/* Destination Dropdown */}
         {isDestOpen && (
-          <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-gray-100 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            {countries.map((country, index) => (
+          <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-gray-100 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[300px] overflow-y-auto">
+            {destCountries.map((country, index) => (
               <button
                 key={country.code}
                 onClick={() => {
@@ -194,7 +163,7 @@ export function Calculator() {
           </div>
         </div>
         <div className="text-2xl font-bold text-slate-900">
-          {(Number.parseFloat(amount || "0") * currentCountry.exchangeRate).toLocaleString("en-US", {
+          {(Number.parseFloat(amount || "0") * (currentCountry.exchangeRate || 0)).toLocaleString("en-US", {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2,
           })}
@@ -207,28 +176,28 @@ export function Calculator() {
         <div className="flex items-center border rounded-xl overflow-visible hover:border-gray-400 transition-colors bg-white relative">
           <button
             onClick={() => setIsSendingOpen(!isSendingOpen)}
-            className="pl-3 pr-2 py-3 bg-gray-50/50 border-r flex items-center gap-2 rounded-l-xl hover:bg-gray-100 transition-colors"
+            className="pl-3 pr-2 py-3 bg-gray-50/50 border-r flex items-center gap-2 rounded-l-xl hover:bg-gray-100 transition-colors shrink-0"
           >
             <div className="w-6 h-4 overflow-hidden rounded-sm relative border border-gray-200">
               <img
-                src={`https://flagicons.lipis.dev/flags/4x3/${sendingCountry.code}.svg`}
-                alt={sendingCountry.name}
+                src={`https://flagicons.lipis.dev/flags/4x3/${sendingCountry?.code || 'us'}.svg`}
+                alt={sendingCountry?.name}
                 className="w-full h-full object-cover"
               />
             </div>
-            <span className="text-sm font-medium text-slate-700">{sendingCountry.dialCode}</span>
+            <span className="text-sm font-medium text-slate-700">{sendingCountry?.dialCode}</span>
             <ChevronDown className={`h-3 w-3 text-slate-400 transition-transform ${isSendingOpen ? "rotate-180" : ""}`} />
           </button>
 
           <input
             type="tel"
-            placeholder={sendingCountry.placeholder}
+            placeholder={sendingCountry?.placeholder}
             className="w-full py-3 px-3 outline-none text-slate-900 placeholder:text-slate-300 rounded-r-xl"
           />
 
           {/* Sending Country Dropdown */}
           {isSendingOpen && (
-            <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-100 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-100 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[300px] overflow-y-auto">
               {sendingCountries.map((country) => (
                 <button
                   key={country.code}
@@ -249,7 +218,7 @@ export function Calculator() {
                     <div className="text-sm font-medium text-slate-700">{country.name}</div>
                     <div className="text-xs text-slate-500">{country.dialCode}</div>
                   </div>
-                  {sendingCountry.code === country.code && (
+                  {sendingCountry?.code === country.code && (
                     <Check className="h-4 w-4 text-felix-dark ml-auto" />
                   )}
                 </button>
