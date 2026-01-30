@@ -16,7 +16,7 @@ export function BusinessPartnerships() {
     const content = {
         api: {
             title: "Embed cross-border payments directly into your product",
-            desc: "Felix provides a set of highly secure and robust RESTful APIs that allow fintechs and financial institutions to integrate our technology into their existing user interface smoothly and effortlessly.",
+            desc: "Pezos provides a set of highly secure and robust RESTful APIs that allow fintechs and financial institutions to integrate our technology into their existing user interface smoothly and effortlessly.",
             benefits: [
                 "Embed and transparent experience",
                 "Offer highly competitive exchange rates",
@@ -31,7 +31,7 @@ export function BusinessPartnerships() {
         <section className="bg-felix-dark py-32 px-6">
             <div className="max-w-7xl mx-auto flex flex-col items-center gap-16">
                 <h2 className="text-4xl lg:text-5xl font-bold text-white text-center">
-                    Ways to partner with Félix
+                    Ways to partner with Pezos
                 </h2>
 
                 {/* Tabs */}
@@ -41,8 +41,8 @@ export function BusinessPartnerships() {
                             key={tab.id}
                             onClick={() => setActiveTab(tab.id)}
                             className={`px-8 py-3 rounded-full font-bold transition-all ${activeTab === tab.id
-                                    ? "bg-felix-cyan text-felix-dark shadow-lg shadow-felix-cyan/20 scale-105"
-                                    : "text-white/60 hover:text-white"
+                                ? "bg-felix-cyan text-felix-dark shadow-lg shadow-felix-cyan/20 scale-105"
+                                : "text-white/60 hover:text-white"
                                 }`}
                         >
                             {tab.label}
@@ -54,7 +54,7 @@ export function BusinessPartnerships() {
                 <div className="w-full bg-white rounded-[3rem] p-8 lg:p-16 grid lg:grid-cols-2 gap-16 items-center shadow-2xl">
                     <div className="relative">
                         <Image
-                            src="/home/masterchiefff/.gemini/antigravity/brain/9659edc5-38e2-4dcc-b485-4e7611b8cd85/partnership_api_illustration_1769763557645.png"
+                            src="/images/partnership_api.png"
                             alt="API Integration"
                             width={600}
                             height={500}

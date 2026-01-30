@@ -7,7 +7,7 @@ export function BusinessApiSection() {
         <section className="bg-felix-dark py-32 px-6">
             <div className="max-w-7xl mx-auto flex flex-col items-center gap-12 text-center">
                 <h2 className="text-5xl lg:text-7xl font-bold text-white max-w-4xl leading-tight">
-                    Explore the Félix API and start building today
+                    Explore the Pezos API and start building today
                 </h2>
                 <p className="text-xl text-slate-300 max-w-2xl">
                     Build responsive and flexible products with our API. Learn about our solutions and access our technical documentation.
