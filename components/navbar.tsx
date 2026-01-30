@@ -26,8 +26,8 @@ export function Navbar() {
   return (
     <div className={isSticky ? "h-[88px] w-full" : "w-full"}>
       <nav
-        className={`w-full transition-all duration-500 ease-in-out z-50 ${isSticky
-          ? "fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl bg-white/80 backdrop-blur-lg shadow-2xl rounded-[2rem] border border-slate-200/50 p-4 py-3 animate-in fade-in slide-in-from-top-full duration-700"
+        className={`w-full z-50 ${isSticky
+          ? "fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl bg-white/80 backdrop-blur-lg shadow-2xl rounded-[2rem] border border-slate-200/50 p-4 py-3 animate-in fade-in slide-in-from-top-2 duration-500"
           : "relative bg-white p-6"
           }`}
       >
@@ -44,141 +44,92 @@ export function Navbar() {
           </div> */}
           </div>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             <div className="flex items-center gap-6 text-sm font-medium text-slate-700">
-              {/* Mega Menu - Services */}
+              {/* Send Money Mega Menu */}
               <div className="relative group">
-                <button className="flex items-center gap-1 hover:text-felix-dark cursor-pointer py-2 font-bold">
-                  Services <ChevronDownIcon className="h-4 w-4 transition-transform group-hover:rotate-180" />
+                <button className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-900 px-4 py-2 rounded-full cursor-pointer font-bold transition-colors">
+                  Send Money <ChevronDownIcon className="h-4 w-4 transition-transform group-hover:rotate-180" />
                 </button>
 
-                {/* Three Column Mega Menu */}
-                <div className="absolute top-full left-1/2 -translate-x-1/2 w-[800px] bg-white shadow-2xl rounded-2xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 p-8 mt-2">
-                  <div className="grid grid-cols-3 gap-8">
-                    {/* Column 1: Send Money */}
-                    <div>
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Send Money</h3>
-                      <div className="space-y-1">
-                        <Link
-                          href="/send/kenya"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors group/item"
-                        >
-                          <div className="flex items-center justify-between">
-                            <span>🇰🇪 To Kenya</span>
-                            <ArrowRightIcon className="h-4 w-4 opacity-0 group-hover/item:opacity-100 transition-opacity" />
-                          </div>
-                        </Link>
-                        <Link
-                          href="/send/uganda"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors group/item"
-                        >
-                          <div className="flex items-center justify-between">
-                            <span>🇺🇬 To Uganda</span>
-                            <ArrowRightIcon className="h-4 w-4 opacity-0 group-hover/item:opacity-100 transition-opacity" />
-                          </div>
-                        </Link>
-                        <Link
-                          href="/send/tanzania"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors group/item"
-                        >
-                          <div className="flex items-center justify-between">
-                            <span>🇹🇿 To Tanzania</span>
-                            <ArrowRightIcon className="h-4 w-4 opacity-0 group-hover/item:opacity-100 transition-opacity" />
-                          </div>
-                        </Link>
-                        <Link
-                          href="/send/rwanda"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors group/item"
-                        >
-                          <div className="flex items-center justify-between">
-                            <span>🇷🇼 To Rwanda</span>
-                            <ArrowRightIcon className="h-4 w-4 opacity-0 group-hover/item:opacity-100 transition-opacity" />
-                          </div>
-                        </Link>
-                        <div className="pt-2 mt-2 border-t border-slate-100">
-                          <Link
-                            href="/send"
-                            className="block px-4 py-2.5 hover:bg-felix-dark/5 rounded-lg text-felix-dark hover:text-felix-dark cursor-pointer font-bold transition-colors"
-                          >
-                            View All Countries →
-                          </Link>
+                {/* Two Column Detailed Mega Menu */}
+                <div className="absolute top-full left-0 w-[640px] bg-white shadow-2xl rounded-3xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 p-6 mt-4">
+                  <div className="grid grid-cols-2 gap-x-8 gap-y-2">
+                    {[
+                      { country: "Mexico", code: "mx", sub: "Coppel, Elektra and 42 more" },
+                      { country: "Guatemala", code: "gt", sub: "Banrural, Industrial Bank and 23 more" },
+                      { country: "Honduras", code: "hn", sub: "Banco Atlántida, Banco de Occidente and 10 more" },
+                      { country: "El Salvador", code: "sv", sub: "Banco Agrícola, FedeCrédito and 21 more" },
+                      { country: "Dominican Republic", code: "do", sub: "BanReservas, Banco Popular and 10 more" },
+                      { country: "Colombia", code: "co", sub: "Bancolombia, Banco Davivienda and 7 more" },
+                      { country: "Nicaragua", code: "ni", sub: "Banco Ficohsa, BAC Credomatic and 2 more" },
+                    ].map((item) => (
+                      <Link
+                        key={item.code}
+                        href={`/send/${item.country.toLowerCase().replace(" ", "-")}`}
+                        className="flex items-start gap-4 p-3 hover:bg-slate-50 rounded-2xl transition-colors group/item"
+                      >
+                        <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border border-slate-100 shadow-sm">
+                          <img
+                            src={`https://flagicons.lipis.dev/flags/4x3/${item.code}.svg`}
+                            alt={item.country}
+                            className="w-full h-full object-cover"
+                          />
                         </div>
-                      </div>
-                    </div>
+                        <div>
+                          <div className="font-bold text-slate-900 group-hover/item:text-felix-dark transition-colors">
+                            Send money to {item.country}
+                          </div>
+                          <div className="text-xs text-slate-400 mt-0.5 leading-tight">
+                            {item.sub}
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-                    {/* Column 2: Resources */}
-                    <div>
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Resources</h3>
-                      <div className="space-y-1">
-                        <Link
-                          href="/help"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
-                        >
-                          Help Center
-                        </Link>
-                        <Link
-                          href="/blog"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
-                        >
-                          Blog
-                        </Link>
-                        <Link
-                          href="/api"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
-                        >
-                          API Documentation
-                        </Link>
-                        <Link
-                          href="/developers"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
-                        >
-                          Developer Guides
-                        </Link>
-                        <Link
-                          href="/help#faq"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
-                        >
-                          FAQs
-                        </Link>
-                      </div>
-                    </div>
+              {/* Resources Mega Menu */}
+              <div className="relative group">
+                <button className="flex items-center gap-1 hover:text-felix-dark cursor-pointer py-2 font-bold">
+                  Resources <ChevronDownIcon className="h-4 w-4 transition-transform group-hover:rotate-180" />
+                </button>
 
-                    {/* Column 3: Company */}
-                    <div>
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Company</h3>
-                      <div className="space-y-1">
-                        <Link
-                          href="/about"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
-                        >
-                          About Us
-                        </Link>
-                        <Link
-                          href="/careers"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
-                        >
-                          Careers
-                        </Link>
-                        <Link
-                          href="/support"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
-                        >
-                          Contact
-                        </Link>
-                        <Link
-                          href="/legal"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
-                        >
-                          Legal
-                        </Link>
-                        <Link
-                          href="/legal#privacy"
-                          className="block px-4 py-2.5 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
-                        >
-                          Privacy Policy
-                        </Link>
-                      </div>
-                    </div>
+                <div className="absolute top-full left-0 w-64 bg-white shadow-2xl rounded-2xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 p-4 mt-4">
+                  <div className="space-y-1">
+                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Help & Guides</h3>
+                    {[
+                      { name: "Help Center", href: "/help" },
+                      { name: "Blog", href: "/blog" },
+                      { name: "API Documentation", href: "/api" },
+                      { name: "Developer Guides", href: "/developers" },
+                      { name: "FAQs", href: "/help#faq" },
+                    ].map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="block px-3 py-2 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                    <div className="my-2 border-t border-slate-100" />
+                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Company</h3>
+                    {[
+                      { name: "About Us", href: "/about" },
+                      { name: "Careers", href: "/careers" },
+                      { name: "Contact", href: "/support" },
+                      { name: "Legal", href: "/legal" },
+                    ].map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="block px-3 py-2 hover:bg-felix-cyan/10 rounded-lg text-slate-700 hover:text-felix-dark cursor-pointer font-medium transition-colors"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -200,14 +151,14 @@ export function Navbar() {
                   </button>
                 </div>
               ) : (
-                <>
-                  <Link href="/login">
-                    <Button className="bg-[#2bf2f1] text-felix-dark hover:bg-[#2bf2f1]/90 font-bold rounded-full px-6 py-2 transition-colors shadow-sm flex items-center gap-2">
-                      <span>Get Started</span>
-                      <ArrowRightIcon className="h-4 w-4" />
-                    </Button>
-                  </Link>
-                </>
+                <Link href="/login">
+                  <Button className="bg-felix-cyan text-felix-dark hover:bg-felix-cyan/90 font-bold rounded-full px-6 py-6 transition-transform hover:scale-105 shadow-sm flex items-center gap-2 text-base">
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                    <span>Start transaction</span>
+                  </Button>
+                </Link>
               )}
             </div>
           </div>

@@ -79,7 +79,7 @@ export function LocationsSection() {
             </DialogContent>
           </Dialog>
           <Button variant="link" className="text-slate-500 font-medium underline decoration-slate-300 cursor-pointer">
-            See all locations
+            See more payment methods
           </Button>
         </div>
       </div>
