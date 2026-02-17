@@ -15,10 +15,10 @@ export function BusinessHero() {
                         We help digital wallets and financial institutions fast-track their entrance to the US. Our technology allows you to send money from the US to Latin America quickly, safely, and effortlessly.
                     </p>
                     <div className="flex flex-wrap gap-4">
-                        <Button className="bg-felix-cyan text-felix-dark hover:bg-felix-cyan/90 font-bold rounded-full px-8 py-6 text-lg">
+                        <Button className="bg-felix-cyan text-felix-dark hover:bg-felix-cyan/90 font-bold rounded-full px-8 py-8 text-lg">
                             Get in touch
                         </Button>
-                        <Button variant="outline" className="border-white text-white hover:bg-white/10 font-bold rounded-full px-8 py-6 text-lg">
+                        <Button variant="outline" className="border-white text-white hover:bg-white/10 font-bold rounded-full px-8 py-8 text-lg">
                             View documentation
                         </Button>
                     </div>
