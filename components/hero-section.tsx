@@ -54,13 +54,13 @@ export function HeroSection() {
   const currentCountry = countries[currentCountryIndex]
 
   return (
-    <section className="bg-felix-dark relative overflow-visible min-h-[60vh] flex flex-col justify-center">
+    <section className="bg-felix-dark relative overflow-visible min-h-[60vh] flex flex-col">
       {/* Background gradient effect */}
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_left,_var(--tw-gradient-stops))] from-teal-900/40 via-transparent to-transparent opacity-50 pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-6 py-8 md:py-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10 flex-1">
         {/* Left Content */}
-        <div className="lg:w-1/2 text-white relative flex flex-col justify-center">
+        <div className="lg:w-1/2 text-white relative flex flex-col">
           <div className="flex items-center gap-4 mb-3">
             <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#25D366] flex items-center justify-center">
               <svg viewBox="0 0 24 24" fill="white" className="w-6 h-6 md:w-8 md:h-8">
@@ -88,21 +88,19 @@ export function HeroSection() {
             No matter the distance, <span className="text-gray-300">love still comes home.</span>
           </h1>
 
-          <p className="text-lg md:text-xl text-gray-300 max-w-lg mb-2">
+          <p className="text-lg md:text-xl text-gray-300 max-w-lg">
             Send money in seconds with just a WhatsApp message
           </p>
         </div>
 
         {/* Right Content - Calculator - Centered Vertically */}
-        <div className="lg:w-[420px] w-full relative z-20 flex items-center justify-end h-full" style={{minHeight: '400px'}}>
-          <div className="flex flex-col justify-center w-full h-full">
-            <Calculator />
-          </div>
+        <div className="lg:w-[420px] w-full relative z-20 flex items-center justify-end">
+          <Calculator />
         </div>
       </div>
 
       {/* Hero Image - positioned at bottom touching the green area, constrained to left container */}
-      <div className="relative flex-shrink-0 z-0 mt-2 overflow-hidden">
+      <div className="relative flex-shrink-0 z-0 mt-4 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6">
           <div className="lg:w-1/2 w-full">
             <Image

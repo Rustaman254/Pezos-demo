@@ -4,7 +4,7 @@ export function FooterBanner() {
       <div className="flex items-center gap-8 animate-scroll whitespace-nowrap mb-8">
         {[1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4].map((i, index) => (
           <div key={`row1-${index}`} className="flex items-center gap-4">
-            <span className="text-4xl md:text-7xl font-black text-white tracking-tighter uppercase">
+            <span className="text-4xl md:text-7xl font-black text-white tracking-tighter" style={{ fontFamily: 'Plain, Impact, sans-serif' }}>
               Together We Succeed
             </span>
             <div className="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-4 border-felix-green bg-slate-800 shrink-0">
@@ -21,7 +21,7 @@ export function FooterBanner() {
       <div className="flex items-center gap-8 animate-scroll-reverse whitespace-nowrap">
         {[1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4].map((i, index) => (
           <div key={`row2-${index}`} className="flex items-center gap-4">
-            <span className="text-4xl md:text-7xl font-black text-white tracking-tighter uppercase">
+            <span className="text-4xl md:text-7xl font-black text-white tracking-tighter" style={{ fontFamily: 'Plain, Impact, sans-serif' }}>
               Together We Succeed
             </span>
             <div className="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-4 border-felix-green bg-slate-800 shrink-0">
