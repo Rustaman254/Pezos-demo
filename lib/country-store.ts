@@ -31,21 +31,14 @@ interface CountryStore {
 
 // Fallback data in case Firestore is empty or fails (to prevent crash during migration)
 const fallbackDestCountries: Country[] = [
+  { code: "mx", name: "Mexico", currency: "MXN", exchangeRate: 17.77 },
   { code: "ke", name: "Kenya", currency: "KES", exchangeRate: 129.5 },
-  { code: "ug", name: "Uganda", currency: "UGX", exchangeRate: 3750 },
-  { code: "tz", name: "Tanzania", currency: "TZS", exchangeRate: 2500 },
-  { code: "rw", name: "Rwanda", currency: "RWF", exchangeRate: 1300 },
-  { code: "et", name: "Ethiopia", currency: "ETB", exchangeRate: 120 },
-  { code: "ss", name: "South Sudan", currency: "SSP", exchangeRate: 1100 },
+  { code: "ph", name: "Philippines", currency: "PHP", exchangeRate: 56.2 },
+  { code: "in", name: "India", currency: "INR", exchangeRate: 83.1 },
+  { code: "br", name: "Brazil", currency: "BRL", exchangeRate: 4.9 },
+  { code: "gb", name: "United Kingdom", currency: "GBP", exchangeRate: 0.79 },
+  { code: "co", name: "Colombia", currency: "COP", exchangeRate: 3950 },
   { code: "ng", name: "Nigeria", currency: "NGN", exchangeRate: 1500 },
-  { code: "gh", name: "Ghana", currency: "GHS", exchangeRate: 15 },
-  { code: "cm", name: "Cameroon", currency: "XAF", exchangeRate: 600 },
-  { code: "ci", name: "Ivory Coast", currency: "XOF", exchangeRate: 600 },
-  { code: "sn", name: "Senegal", currency: "XOF", exchangeRate: 600 },
-  { code: "ml", name: "Mali", currency: "XOF", exchangeRate: 600 },
-  { code: "tg", name: "Togo", currency: "XOF", exchangeRate: 600 },
-  { code: "bj", name: "Benin", currency: "XOF", exchangeRate: 600 },
-  { code: "bf", name: "Burkina Faso", currency: "XOF", exchangeRate: 600 },
 ]
 
 const fallbackSendingCountries: SendingCountry[] = [
