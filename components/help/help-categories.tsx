@@ -21,10 +21,10 @@ export function HelpCategories() {
     },
     {
       icon: Info,
-      title: "All about Pezos",
-      description: "Get all your questions about Pezos answered",
+      title: "All about Glaxier Money",
+      description: "Get all your questions about Glaxier Money answered",
       articleCount: "18 articles",
-      href: "/help/categories/about-pezos",
+      href: "/help/categories/about-Glaxier Money",
       color: "from-green-500 to-emerald-500",
     },
     {
@@ -46,7 +46,7 @@ export function HelpCategories() {
     {
       icon: Users,
       title: "Account & Profile",
-      description: "Managing your Pezos account",
+      description: "Managing your Glaxier Money account",
       articleCount: "15 articles",
       href: "/help/categories/account",
       color: "from-teal-500 to-blue-500",

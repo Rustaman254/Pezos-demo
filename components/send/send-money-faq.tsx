@@ -31,7 +31,7 @@ export function SendMoneyFAQ({ country }: { country: CountryData }) {
         "Your first transaction is completely free! After that, we charge a transparent fee of $2.99 per transaction with no hidden costs.",
     },
     {
-      question: "Is it safe to send money with Pezos?",
+      question: "Is it safe to send money with Glaxier Money?",
       answer:
         "Yes! We use bank-level encryption and security measures to protect your money and personal information. We're fully licensed and regulated.",
     },

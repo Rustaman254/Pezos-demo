@@ -43,7 +43,7 @@ export function ReviewsSection() {
         <h2 className="text-4xl md:text-5xl font-serif-heading font-bold text-center text-slate-900">
           What they say about
           <br />
-          Pezos
+          Glaxier Money
         </h2>
       </div>
 

@@ -11,7 +11,7 @@ export function Footer() {
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-16">
             <div className="col-span-2 lg:col-span-1">
               <Link href="/" className="flex items-center gap-1 mb-6">
-                <span className="text-3xl font-black tracking-tighter text-white">Pezos</span>
+                <span className="text-3xl font-black tracking-tighter text-white">Glaxier Money</span>
               </Link>
             </div>
 
@@ -141,7 +141,7 @@ export function Footer() {
           </div>
 
           <div className="border-t border-slate-700 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-slate-400 text-xs">© 2025 Pezos. All rights reserved.</p>
+            <p className="text-slate-400 text-xs">© 2025 Glaxier Money. All rights reserved.</p>
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ export default function AboutPage() {
       <div className="w-full md:w-[80%] mx-auto flex flex-col gap-0 md:my-12">
         <section className="py-20 px-6">
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-5xl md:text-6xl font-black mb-6 font-serif text-center">About Pezos</h1>
+            <h1 className="text-5xl md:text-6xl font-black mb-6 font-serif text-center">About Glaxier Money</h1>
             <p className="text-xl text-slate-600 mb-12 text-center leading-relaxed">
               Making money transfers to East Africa fast, affordable, and accessible for everyone.
             </p>
@@ -20,7 +20,7 @@ export default function AboutPage() {
               <div>
                 <h2 className="text-3xl font-bold mb-4 font-serif">Our Mission</h2>
                 <p className="text-lg text-slate-600 leading-relaxed">
-                  At Pezos, we believe that sending money to your loved ones in East Africa should be simple, fast, and
+                  At Glaxier Money, we believe that sending money to your loved ones in East Africa should be simple, fast, and
                   affordable. We're building the future of remittances by leveraging technology to eliminate unnecessary
                   fees and delays that have plagued the industry for decades.
                 </p>
@@ -31,7 +31,7 @@ export default function AboutPage() {
                 <p className="text-lg text-slate-600 leading-relaxed">
                   Millions of people work hard to support their families back home in Kenya, Uganda, Tanzania, and
                   beyond. Traditional money transfer services charge high fees and take days to process transfers. We
-                  built Pezos to change that by offering instant transfers at transparent, low costs through the
+                  built Glaxier Money to change that by offering instant transfers at transparent, low costs through the
                   platform you already use: WhatsApp.
                 </p>
               </div>

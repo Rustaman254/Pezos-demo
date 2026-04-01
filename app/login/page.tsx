@@ -42,7 +42,7 @@ export default function LoginPage() {
                     <div className="w-10 h-10 rounded-xl bg-[#3dfbe2] flex items-center justify-center transition-transform group-hover:rotate-12 duration-300 shadow-lg shadow-[#3dfbe2]/20">
                         <div className="w-5 h-5 bg-[#003b2f] rounded-md rotate-45" />
                     </div>
-                    <span className="text-2xl font-bold tracking-tight">Pezos</span>
+                    <span className="text-2xl font-bold tracking-tight">Glaxier Money</span>
                 </Link>
 
                 <div className="relative z-10">
@@ -50,7 +50,7 @@ export default function LoginPage() {
                         Welcome back to the <span className="text-[#3dfbe2]">future</span> of payments.
                     </h1>
                     <p className="text-xl text-emerald-50/80 max-w-md leading-relaxed">
-                        Access your global wallet, send transfers, and manage your finances with Pezos ease.
+                        Access your global wallet, send transfers, and manage your finances with Glaxier Money ease.
                     </p>
                 </div>
 

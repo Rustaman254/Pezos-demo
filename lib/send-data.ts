@@ -47,8 +47,8 @@ export const countryData: Record<string, CountryInfo> = {
         receivingPlaces: "50,000+",
         faqs: [
             {
-                question: "How does Pezos work with WhatsApp to Mexico?",
-                answer: "Sending money to Mexico via WhatsApp with Pezos is easy. Just start a chat, follow the instructions, and your money is sent instantly without needing a separate app."
+                question: "How does Glaxier Money work with WhatsApp to Mexico?",
+                answer: "Sending money to Mexico via WhatsApp with Glaxier Money is easy. Just start a chat, follow the instructions, and your money is sent instantly without needing a separate app."
             },
             {
                 question: "Where can my beneficiary pick up cash in Mexico?",
@@ -56,7 +56,7 @@ export const countryData: Record<string, CountryInfo> = {
             },
             {
                 question: "What is the fee for sending money to Mexico?",
-                answer: "Your first transaction with Pezos is completely free! After that, we offer the most competitive rates in the market with zero hidden fees."
+                answer: "Your first transaction with Glaxier Money is completely free! After that, we offer the most competitive rates in the market with zero hidden fees."
             }
         ]
     },
@@ -85,8 +85,8 @@ export const countryData: Record<string, CountryInfo> = {
         receivingPlaces: "35,000+",
         faqs: [
             {
-                question: "How does Pezos work with WhatsApp to Colombia?",
-                answer: "Sending money to Colombia via WhatsApp with Pezos is simple. Start a chat, follow the steps, and your money arrives instantly to Nequi, Daviplata, Bancolombia, or any bank account."
+                question: "How does Glaxier Money work with WhatsApp to Colombia?",
+                answer: "Sending money to Colombia via WhatsApp with Glaxier Money is simple. Start a chat, follow the steps, and your money arrives instantly to Nequi, Daviplata, Bancolombia, or any bank account."
             },
             {
                 question: "Where can my beneficiary receive money in Colombia?",
@@ -94,7 +94,7 @@ export const countryData: Record<string, CountryInfo> = {
             },
             {
                 question: "What is the fee for sending money to Colombia?",
-                answer: "Your first transaction with Pezos is completely free! After that, we offer the most competitive rates in the market with zero hidden fees."
+                answer: "Your first transaction with Glaxier Money is completely free! After that, we offer the most competitive rates in the market with zero hidden fees."
             },
             {
                 question: "How long does a transfer to Colombia take?",
@@ -124,11 +124,11 @@ export const countryData: Record<string, CountryInfo> = {
         faqs: [
             {
                 question: "Can I send money directly to M-Pesa?",
-                answer: "Yes, Pezos allows you to send money directly to any registered M-Pesa or Airtel Money number in Kenya instantly."
+                answer: "Yes, Glaxier Money allows you to send money directly to any registered M-Pesa or Airtel Money number in Kenya instantly."
             },
             {
                 question: "How long does a bank transfer take to Kenya?",
-                answer: "Most bank transfers to major Kenyan banks like Equity and KCB are completed in near real-time through Pezos."
+                answer: "Most bank transfers to major Kenyan banks like Equity and KCB are completed in near real-time through Glaxier Money."
             }
         ]
     },
@@ -152,7 +152,7 @@ export const countryData: Record<string, CountryInfo> = {
         faqs: [
             {
                 question: "How do I send money to MTN MoMo in Uganda?",
-                answer: "Just start a chat on Pezos WhatsApp, select Uganda, and enter the recipient's MTN phone number. The money arrives in seconds."
+                answer: "Just start a chat on Glaxier Money WhatsApp, select Uganda, and enter the recipient's MTN phone number. The money arrives in seconds."
             }
         ]
     },
@@ -226,7 +226,7 @@ export const countryData: Record<string, CountryInfo> = {
         faqs: [
             {
                 question: "Can I send money to Telecel (formerly Vodafone) in Ghana?",
-                answer: "Yes, Pezos supports instant transfers to Telecel Cash, MTN MoMo, and AirtelTigo Money accounts."
+                answer: "Yes, Glaxier Money supports instant transfers to Telecel Cash, MTN MoMo, and AirtelTigo Money accounts."
             }
         ]
     },
@@ -249,7 +249,7 @@ export const countryData: Record<string, CountryInfo> = {
         faqs: [
             {
                 question: "Is M-Pesa available in Rwanda?",
-                answer: "In Rwanda, the primary mobile money services are MTN MoMo and Airtel Money, both of which are fully supported by Pezos."
+                answer: "In Rwanda, the primary mobile money services are MTN MoMo and Airtel Money, both of which are fully supported by Glaxier Money."
             }
         ]
     },
@@ -273,7 +273,7 @@ export const countryData: Record<string, CountryInfo> = {
         faqs: [
             {
                 question: "How do I send money to Telebirr?",
-                answer: "Select Ethiopia in the Pezos chat, choose Telebirr as the payout method, and the funds will be transferred to your recipient's account within minutes."
+                answer: "Select Ethiopia in the Glaxier Money chat, choose Telebirr as the payout method, and the funds will be transferred to your recipient's account within minutes."
             }
         ]
     }

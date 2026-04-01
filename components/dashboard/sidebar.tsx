@@ -176,7 +176,7 @@ export function Sidebar({ className, onNavClick }: SidebarProps) {
             style={{ clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)" }}
           />
         </div>
-        <span className="font-black text-2xl tracking-tighter text-[#003b2f]">Pezos</span>
+        <span className="font-black text-2xl tracking-tighter text-[#003b2f]">Glaxier Money</span>
       </Link>
 
       {/* Search */}

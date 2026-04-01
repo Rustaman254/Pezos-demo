@@ -8,7 +8,7 @@ interface CountryData {
   flagEmoji: string
 }
 
-export function WhyPezos({ country }: { country: CountryData }) {
+export function WhyGlaxier Money({ country }: { country: CountryData }) {
   const steps = [
     {
       number: "1",
@@ -37,7 +37,7 @@ export function WhyPezos({ country }: { country: CountryData }) {
               <span className="text-[#00b09b]">Just 3 steps</span>
             </h2>
             <button className="bg-[#003b2f] text-white px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest mt-4">
-               How it works
+              How it works
             </button>
           </div>
 
@@ -48,8 +48,8 @@ export function WhyPezos({ country }: { country: CountryData }) {
                   {step.number}
                 </div>
                 <div>
-                   <h3 className="text-2xl font-black text-[#003b2f] mb-3">{step.title}</h3>
-                   <p className="text-lg text-slate-500 font-medium leading-relaxed">{step.description}</p>
+                  <h3 className="text-2xl font-black text-[#003b2f] mb-3">{step.title}</h3>
+                  <p className="text-lg text-slate-500 font-medium leading-relaxed">{step.description}</p>
                 </div>
               </div>
             ))}

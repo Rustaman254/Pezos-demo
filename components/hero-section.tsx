@@ -110,7 +110,7 @@ export function HeroSection() {
               src="/images/image.png"
               width={700}
               height={450}
-              alt="Pezos Team Athletes"
+              alt="Glaxier Money Team Athletes"
               className="w-full h-auto object-contain"
               priority
             />
@@ -139,7 +139,7 @@ export function HeroSection() {
         <Image
           src="/images/image.png"
           fill
-          alt="Pezos Team Athletes"
+          alt="Glaxier Money Team Athletes"
           className="object-cover object-top"
         />
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/40 backdrop-blur-md py-2 px-4 rounded-full border border-white/10 whitespace-nowrap">

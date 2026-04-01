@@ -52,7 +52,7 @@ export default function CountriesPage() {
                         Supported Countries
                     </h1>
                     <p className="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                        Pezos is expanding rapidly across Africa and Latin America, bringing instant WhatsApp-based transfers to millions.
+                        Glaxier Money is expanding rapidly across Africa and Latin America, bringing instant WhatsApp-based transfers to millions.
                     </p>
                 </div>
             </section>

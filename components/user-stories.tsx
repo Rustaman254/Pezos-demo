@@ -20,7 +20,7 @@ const stories = [
     location: "Lagos, NG",
     code: "ng",
     image: "/smiling-black-woman.png",
-    quote: "Pezos is incredibly reliable for my business transfers.",
+    quote: "Glaxier Money is incredibly reliable for my business transfers.",
   },
   {
     name: "Joselito O.",

@@ -34,7 +34,7 @@ export function StepsSection({ onOpenCalculator }: StepsSectionProps) {
                 <div className="text-6xl font-black text-slate-900 leading-none shrink-0">{step}</div>
                 <div>
                   <h3 className="text-xl font-bold text-slate-900 mb-2">
-                    {step === 1 && "Start a chat with Pezos on WhatsApp"}
+                    {step === 1 && "Start a chat with Glaxier Money on WhatsApp"}
                     {step === 2 && "Answer some information about the transaction"}
                     {step === 3 && "Pay and go! Your money will be sent instantly"}
                   </h3>
@@ -42,7 +42,7 @@ export function StepsSection({ onOpenCalculator }: StepsSectionProps) {
                     {step === 1 &&
                       "You don't need to download any additional apps and it's easier to use than any other service. You'll only need your WhatsApp."}
                     {step === 2 &&
-                      "Start the conversation with Pezos, indicate the amount you want to send, who you want to send it to and the payment method you will use."}
+                      "Start the conversation with Glaxier Money, indicate the amount you want to send, who you want to send it to and the payment method you will use."}
                     {step === 3 &&
                       "The beneficiary receives the money in their local currency immediately to a bank account or the next day for in-store pickup."}
                   </p>

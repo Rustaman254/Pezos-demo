@@ -16,7 +16,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const [user, setUser] = useState<any | null>(null);
 
     useEffect(() => {
-        const savedUser = localStorage.getItem('pezos_money_user');
+        const savedUser = localStorage.getItem('Glaxier Money_money_user');
         if (savedUser) {
             setUser(JSON.parse(savedUser));
         }
@@ -26,19 +26,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // Mock login logic
         const mockUser = { id: '1', email: credentials.email, name: 'John Doe' };
         setUser(mockUser);
-        localStorage.setItem('pezos_money_user', JSON.stringify(mockUser));
+        localStorage.setItem('Glaxier Money_money_user', JSON.stringify(mockUser));
     };
 
     const signup = async (userData: any) => {
         // Mock signup logic
         const mockUser = { id: '1', email: userData.email, name: userData.name };
         setUser(mockUser);
-        localStorage.setItem('pezos_money_user', JSON.stringify(mockUser));
+        localStorage.setItem('Glaxier Money_money_user', JSON.stringify(mockUser));
     };
 
     const logout = () => {
         setUser(null);
-        localStorage.removeItem('pezos_money_user');
+        localStorage.removeItem('Glaxier Money_money_user');
     };
 
     return (

@@ -16,7 +16,7 @@ export function BusinessPartnerships() {
     const content = {
         api: {
             title: "Embed cross-border payments directly into your product",
-            desc: "Pezos provides a set of highly secure and robust RESTful APIs that allow fintechs and financial institutions to integrate our technology into their existing user interface smoothly and effortlessly.",
+            desc: "Glaxier Money provides a set of highly secure and robust RESTful APIs that allow fintechs and financial institutions to integrate our technology into their existing user interface smoothly and effortlessly.",
             benefits: [
                 "Embed and transparent experience",
                 "Offer highly competitive exchange rates",
@@ -31,7 +31,7 @@ export function BusinessPartnerships() {
         <section className="bg-felix-dark py-32 px-6">
             <div className="max-w-7xl mx-auto flex flex-col items-center gap-16">
                 <h2 className="text-4xl lg:text-5xl font-bold text-white text-center">
-                    Ways to partner with Pezos
+                    Ways to partner with Glaxier Money
                 </h2>
 
                 {/* Tabs */}

@@ -40,7 +40,7 @@ export function TopNav() {
         </Sheet>
 
         <div className="flex items-center gap-2 text-sm">
-          <span className="text-gray-400 font-medium">Pezos</span>
+          <span className="text-gray-400 font-medium">Glaxier Money</span>
           <span className="text-gray-300">/</span>
           <span className="font-bold text-[#003b2f]">{getPageName(pathname)}</span>
         </div>

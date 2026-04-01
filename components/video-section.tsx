@@ -12,9 +12,9 @@ export function VideoSection({ onOpenCalculator }: VideoSectionProps) {
     <section className="bg-white py-24 px-6 border-b border-slate-50">
       <div className="max-w-7xl mx-auto flex flex-col items-center gap-16">
         <div className="w-full text-center max-w-3xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-serif-heading font-bold text-slate-900 mb-6">Meet the new Pezos</h2>
+          <h2 className="text-4xl md:text-5xl font-serif-heading font-bold text-slate-900 mb-6">Meet the new Glaxier Money</h2>
           <p className="text-lg text-slate-600 mb-8 max-w-2xl mx-auto">
-            We invite you to discover the new image of Pezos, with our champion ambassador, like you've never seen them
+            We invite you to discover the new image of Glaxier Money, with our champion ambassador, like you've never seen them
             before.
           </p>
           <button

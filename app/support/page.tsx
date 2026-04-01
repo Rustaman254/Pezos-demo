@@ -54,7 +54,7 @@ export default function SupportPage() {
                             </div>
                             <h3 className="text-2xl font-black mb-3">Developer Hub</h3>
                             <p className="text-white/60 text-sm mb-8 leading-relaxed font-bold">
-                                Explore our comprehensive guides, API references, and SDKs to build seamless financial experiences with Pezos.
+                                Explore our comprehensive guides, API references, and SDKs to build seamless financial experiences with Glaxier Money.
                             </p>
                             <Button className="bg-[#3dfbe2] hover:bg-[#2ddbc4] text-[#003b2f] font-black uppercase tracking-widest gap-2 h-12 px-8 rounded-2xl transition-all shadow-lg active:scale-95">
                                 <span>View Portal</span>

@@ -4,9 +4,9 @@ import Link from "next/link"
 export function NewsGrid() {
   const articles = [
     {
-      title: "Pezos Fintech Innovation Summit 2025",
+      title: "Glaxier Money Fintech Innovation Summit 2025",
       description:
-        "Pezos, a leading fintech in East African remittances, featured at the Innovation Summit showcasing groundbreaking mobile money integration and instant transfers transforming the global financial sector.",
+        "Glaxier Money, a leading fintech in East African remittances, featured at the Innovation Summit showcasing groundbreaking mobile money integration and instant transfers transforming the global financial sector.",
       image: "/blog-stripe-tour.jpg",
       author: "Sarah Wanjiru",
       date: "Jan 2025",
@@ -16,7 +16,7 @@ export function NewsGrid() {
     {
       title: "M-Pesa Partnership Expansion",
       description:
-        "Pezos expands its partnership with M-Pesa to provide seamless money transfers across East Africa with instant delivery and competitive rates.",
+        "Glaxier Money expands its partnership with M-Pesa to provide seamless money transfers across East Africa with instant delivery and competitive rates.",
       image: "/blog-mpesa-partnership.jpg",
       author: "James Omondi",
       date: "Dec 2024",

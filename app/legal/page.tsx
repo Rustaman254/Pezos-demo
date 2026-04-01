@@ -7,7 +7,7 @@ export default function LegalPage() {
   const legalDocs = [
     {
       title: "Terms of Service",
-      description: "Our terms and conditions for using Pezos services",
+      description: "Our terms and conditions for using Glaxier Money services",
       href: "/legal/terms",
     },
     {
@@ -32,7 +32,7 @@ export default function LegalPage() {
     },
     {
       title: "Consumer Rights",
-      description: "Your rights as a Pezos customer",
+      description: "Your rights as a Glaxier Money customer",
       href: "/legal/consumer-rights",
     },
   ]
@@ -47,7 +47,7 @@ export default function LegalPage() {
           <div className="max-w-4xl mx-auto">
             <h1 className="text-5xl md:text-6xl font-black mb-6 font-serif text-center">Legal & Privacy</h1>
             <p className="text-xl text-slate-600 mb-12 text-center leading-relaxed">
-              Understanding our policies and your rights when using Pezos.
+              Understanding our policies and your rights when using Glaxier Money.
             </p>
 
             <div className="grid md:grid-cols-2 gap-6">
@@ -69,8 +69,8 @@ export default function LegalPage() {
                 If you have any questions about our legal policies or how we handle your data, please don't hesitate to
                 contact our legal team.
               </p>
-              <a href="mailto:legal@pezos.com" className="text-felix-dark font-bold hover:underline cursor-pointer">
-                legal@pezos.com
+              <a href="mailto:legal@Glaxier Money.com" className="text-felix-dark font-bold hover:underline cursor-pointer">
+                legal@Glaxier Money.com
               </a>
             </div>
           </div>

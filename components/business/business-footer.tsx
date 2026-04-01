@@ -9,10 +9,10 @@ export function BusinessFooter() {
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 mb-20">
                     <div className="col-span-2 lg:col-span-1">
                         <Link href="/" className="flex items-center gap-1 mb-6">
-                            <span className="text-3xl font-black tracking-tighter text-white">Pezos</span>
+                            <span className="text-3xl font-black tracking-tighter text-white">Glaxier Money</span>
                         </Link>
                         <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
-                            Fast-track your global payment infrastructure with Pezos for Enterprise.
+                            Fast-track your global payment infrastructure with Glaxier Money for Enterprise.
                         </p>
                     </div>
 
@@ -58,7 +58,7 @@ export function BusinessFooter() {
 
                 <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
                     <p className="text-slate-500 text-xs text-center md:text-left">
-                        © 2025 Pezos Technologies Inc. All rights reserved.
+                        © 2025 Glaxier Money Technologies Inc. All rights reserved.
                         <br />
                         Various services provided through our partnership with licensed financial institutions.
                     </p>

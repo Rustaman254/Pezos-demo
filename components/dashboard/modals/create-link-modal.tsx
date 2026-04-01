@@ -102,7 +102,7 @@ export function CreateLinkModal({ isOpen, onClose }: CreateLinkModalProps) {
                         <p className="text-gray-500 font-medium text-sm mb-6">Anyone with this link can pay you directly.</p>
 
                         <div className="bg-gray-50 p-4 rounded-2xl border border-gray-100 flex items-center justify-between mb-2">
-                            <code className="text-sm font-mono text-[#003b2f] font-bold truncate max-w-[200px]">pezos.money/pay/{Math.random().toString(36).substring(7)}</code>
+                            <code className="text-sm font-mono text-[#003b2f] font-bold truncate max-w-[200px]">Glaxier Money.money/pay/{Math.random().toString(36).substring(7)}</code>
                             <Button size="icon" variant="ghost" className="h-8 w-8 text-gray-400 hover:text-[#003b2f]" onClick={copyLink}>
                                 <Copy className="w-4 h-4" />
                             </Button>

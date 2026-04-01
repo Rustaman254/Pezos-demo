@@ -43,7 +43,7 @@ export default function SignupPage() {
                     <div className="w-10 h-10 rounded-xl bg-[#dfff4f] flex items-center justify-center transition-transform group-hover:rotate-12 duration-300 shadow-lg shadow-[#dfff4f]/20">
                         <div className="w-5 h-5 bg-[#003b2f] rounded-md rotate-45" />
                     </div>
-                    <span className="text-2xl font-bold tracking-tight">Pezos</span>
+                    <span className="text-2xl font-bold tracking-tight">Glaxier Money</span>
                 </Link>
 
                 <div className="relative z-10">
@@ -72,7 +72,7 @@ export default function SignupPage() {
                         </Link>
                         <h2 className="text-3xl font-bold text-gray-900 tracking-tight">Create Account</h2>
                         <p className="text-gray-500 font-medium text-sm">
-                            Join Pezos and start moving money faster
+                            Join Glaxier Money and start moving money faster
                         </p>
                     </div>
 

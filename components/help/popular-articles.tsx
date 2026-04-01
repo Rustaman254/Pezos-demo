@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react"
 export function PopularArticles() {
   const articles = [
     {
-      title: "How do I send money with Pezos?",
+      title: "How do I send money with Glaxier Money?",
       category: "Sending Money",
       href: "/help/articles/how-to-send-money",
     },
@@ -19,8 +19,8 @@ export function PopularArticles() {
       href: "/help/articles/transfer-time",
     },
     {
-      title: "Is Pezos safe and secure?",
-      category: "About Pezos",
+      title: "Is Glaxier Money safe and secure?",
+      category: "About Glaxier Money",
       href: "/help/articles/security",
     },
     {
@@ -39,8 +39,8 @@ export function PopularArticles() {
       href: "/help/articles/payment-methods",
     },
     {
-      title: "How do I contact Pezos support?",
-      category: "About Pezos",
+      title: "How do I contact Glaxier Money support?",
+      category: "About Glaxier Money",
       href: "/help/articles/contact-support",
     },
   ]
@@ -78,7 +78,7 @@ export function PopularArticles() {
               Chat on WhatsApp
             </Link>
             <Link
-              href="mailto:support@pezos.com"
+              href="mailto:support@Glaxier Money.com"
               className="inline-flex items-center justify-center border-2 border-white text-white hover:bg-white/10 font-bold rounded-full px-8 py-4 cursor-pointer transition-all"
             >
               Email Support

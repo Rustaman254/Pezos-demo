@@ -42,7 +42,7 @@ export function Navbar({ isDark = false }: { isDark?: boolean }) {
         <div className="max-w-7xl mx-auto w-full flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-1 cursor-pointer">
-              <span className={`text-3xl font-black tracking-tighter ${isDark ? "text-white" : "text-slate-900"}`}>Pezos</span>
+              <span className={`text-3xl font-black tracking-tighter ${isDark ? "text-white" : "text-slate-900"}`}>Glaxier Money</span>
             </Link>
           </div>
 

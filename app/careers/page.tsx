@@ -51,7 +51,7 @@ export default function CareersPage() {
       <div className="w-full md:w-[80%] mx-auto flex flex-col gap-0 md:my-12">
         <section className="py-20 px-6">
           <div className="max-w-6xl mx-auto">
-            <h1 className="text-5xl md:text-6xl font-black mb-6 font-serif text-center">Careers at Pezos</h1>
+            <h1 className="text-5xl md:text-6xl font-black mb-6 font-serif text-center">Careers at Glaxier Money</h1>
             <p className="text-xl text-slate-600 mb-16 text-center leading-relaxed max-w-3xl mx-auto">
               Join our mission to make money transfers accessible and affordable for millions across East Africa.
             </p>

@@ -90,10 +90,10 @@ export default function ApiWebhooksPage() {
                         </div>
                         <div className="bg-black/20 rounded-2xl p-6 font-mono text-xs text-emerald-100/80 leading-relaxed border border-white/5 shadow-inner">
                             <p className="mb-2"><span className="text-white/40"># Initialize the client</span></p>
-                            <p className="mb-1"><span className="text-[#3dfbe2]">const</span> pezos = <span className="text-[#dfff4f]">new</span> Pezos(<span className="text-[#3dfbe2]">'your_api_key'</span>);</p>
+                            <p className="mb-1"><span className="text-[#3dfbe2]">const</span> Glaxier Money = <span className="text-[#dfff4f]">new</span> Glaxier Money(<span className="text-[#3dfbe2]">'your_api_key'</span>);</p>
                             <p className="mb-4"></p>
                             <p className="mb-2"><span className="text-white/40"># Create a payout</span></p>
-                            <p><span className="text-[#3dfbe2]">await</span> pezos.payouts.create(&#123;</p>
+                            <p><span className="text-[#3dfbe2]">await</span> Glaxier Money.payouts.create(&#123;</p>
                             <p className="pl-4">amount: <span className="text-white">1000</span>,</p>
                             <p className="pl-4">currency: <span className="text-[#3dfbe2]">'KES'</span>,</p>
                             <p className="pl-4">destination: <span className="text-[#3dfbe2]">'254XXXXXXX'</span></p>

@@ -11,7 +11,7 @@ export function HelpHero() {
     <section className="bg-gradient-to-br from-felix-dark via-emerald-900 to-teal-900 py-20 px-6 relative overflow-hidden">
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <h1 className="text-5xl md:text-6xl font-black text-white mb-6 font-serif">Help Center</h1>
-        <p className="text-xl text-white/90 mb-8 leading-relaxed">Get help, tips and answers from Pezos</p>
+        <p className="text-xl text-white/90 mb-8 leading-relaxed">Get help, tips and answers from Glaxier Money</p>
 
         {/* Search Bar */}
         <div className="relative max-w-2xl mx-auto">

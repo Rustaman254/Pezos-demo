@@ -24,7 +24,7 @@ export default function DashboardPage() {
         // If not authenticated, redirect to login
         // In a real app, you might want to show a loading state first
         if (!isAuthenticated) {
-            const savedUser = localStorage.getItem('pezos_money_user');
+            const savedUser = localStorage.getItem('Glaxier Money_money_user');
             if (!savedUser) {
                 router.push("/login")
             }

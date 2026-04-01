@@ -37,7 +37,7 @@ export function FeaturesGrid({ onOpenCalculator }: FeaturesGridProps) {
               recommends it
             </h3>
             <p className="text-felix-dark/80 text-lg mb-8 max-w-md font-medium">
-              More than 300,000 African migrants use Pezos to send money home.
+              More than 300,000 African migrants use Glaxier Money to send money home.
             </p>
             <Button
               onClick={onOpenCalculator}

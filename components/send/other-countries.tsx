@@ -18,7 +18,7 @@ export function OtherCountriesSection() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-black text-[#003b2f] mb-4">
-            Where else can I send <br /> money with <span className="text-[#00b09b]">Pezos</span>?
+            Where else can I send <br /> money with <span className="text-[#00b09b]">Glaxier Money</span>?
           </h2>
         </div>
 

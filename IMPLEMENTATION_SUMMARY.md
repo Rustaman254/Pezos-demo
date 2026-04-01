@@ -1,4 +1,4 @@
-# Implementation Summary: UI Updates for Pezos Money
+# Implementation Summary: UI Updates for Glaxier Money Money
 
 ## Changes Made
 
@@ -60,7 +60,7 @@ Created comprehensive payment methods data structure with 14+ payment options:
 ## File Structure
 
 ```
-pezos-money/
+Glaxier Money-money/
 ├── components/
 │   ├── calculator.tsx (updated)
 │   ├── navbar.tsx (updated)

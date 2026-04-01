@@ -6,7 +6,7 @@ import "./globals.css"
 const lexend = Lexend({ subsets: ["latin"], variable: "--font-sans" })
 
 export const metadata: Metadata = {
-  title: "Money transfers in seconds from WhatsApp - Pezos",
+  title: "Money transfers in seconds from WhatsApp - Glaxier Money",
   description: "Send money to East Africa in seconds with just a WhatsApp message.",
   generator: "v0.app",
 }
