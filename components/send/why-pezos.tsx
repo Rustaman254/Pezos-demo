@@ -8,7 +8,7 @@ interface CountryData {
   flagEmoji: string
 }
 
-export function WhyGlaxier Money({ country }: { country: CountryData }) {
+export function WhyPezos({ country }: { country: CountryData }) {
   const steps = [
     {
       number: "1",

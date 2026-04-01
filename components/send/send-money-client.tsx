@@ -5,7 +5,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { SendMoneyHero } from "@/components/send/send-money-hero"
 import { SendMoneyCalculator } from "@/components/send/send-money-calculator"
-import { WhyGlaxier Money } from "@/components/send/why-Glaxier Money"
+import { WhyPezos } from "@/components/send/why-pezos"
 import { SendMoneyFAQ } from "@/components/send/send-money-faq"
 import { PayoutPartners } from "@/components/send/payout-partners"
 import { TestimonialsSection } from "@/components/send/testimonials"
@@ -27,7 +27,7 @@ export function SendMoneyClient({ country }: { country: string }) {
             <SendMoneyHero country={data} />
             <TestimonialsSection />
             <PayoutPartners country={data} />
-            <WhyGlaxier Money country={data} />
+            <WhyPezos country={data} />
             <SendMoneyCalculator country={data} />
             <SendMoneyFAQ country={data} />
             <RecommendationSection />
