@@ -17,6 +17,7 @@ export function Calculator() {
     setCountryIndex,
     destCountries,
     fetchDestCountries,
+    setIsInteracting,
   } = useCountryStore()
 
   // Dropdown state
@@ -45,7 +46,11 @@ export function Calculator() {
   const currentCountry = destCountries[countryIndex] || destCountries[0] || { code: 'mx', name: 'Mexico', exchangeRate: 17.77, currency: 'MXN' }
 
   return (
-    <div className="bg-white rounded-[2.5rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.2)] max-w-[440px] w-full relative z-10 flex flex-col gap-4">
+    <div
+      onClick={() => setIsInteracting(true)}
+      onFocusCapture={() => setIsInteracting(true)}
+      className="bg-white rounded-[2.5rem] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.2)] max-w-[440px] w-full relative z-10 flex flex-col gap-4"
+    >
       {/* Destination Selector */}
       <div className="relative" ref={destRef}>
         <button

@@ -6,7 +6,7 @@ import { ChevronDownIcon, ArrowRightIcon } from "@heroicons/react/24/outline"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/components/auth-provider"
 
-export function Navbar({ isDark = false }: { isDark?: boolean }) {
+export function Navbar({ isDark = false, onOpenCalculator }: { isDark?: boolean; onOpenCalculator?: () => void }) {
   const { isAuthenticated, logout } = useAuth()
   const [isSticky, setIsSticky] = useState(false)
 
@@ -166,12 +166,18 @@ export function Navbar({ isDark = false }: { isDark?: boolean }) {
                   </button>
                 </div>
               ) : (
-                <Link href="/login">
-                  <Button className="bg-felix-cyan font-bold text-[#082422] hover:bg-[#b3fff5]/90 cursor-pointer rounded-full px-8 py-3 transition-transform hover:scale-105 shadow-lg shadow-[#b3fff5]/20 flex items-center gap-2 text-sm tracking-widest border-none" style={{ fontFamily: 'Saans, Verdana, sans-serif' }}>
-                    {/* <span className="w-2 h-2 rounded-full bg-[#00b09b] animate-pulse"></span> */}
-                    Start Transaction
-                  </Button>
-                </Link>
+                <button
+                  onClick={(e) => {
+                    if (onOpenCalculator) {
+                      e.preventDefault()
+                      onOpenCalculator()
+                    }
+                  }}
+                  className="bg-felix-cyan font-bold text-[#082422] hover:bg-[#b3fff5]/90 cursor-pointer rounded-full px-8 py-3 transition-transform hover:scale-105 shadow-lg shadow-[#b3fff5]/20 flex items-center gap-2 text-sm tracking-widest border-none"
+                  style={{ fontFamily: "Saans, Verdana, sans-serif" }}
+                >
+                  Start Transaction
+                </button>
               )}
             </div>
           </div>

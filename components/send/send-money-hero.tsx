@@ -23,14 +23,24 @@ interface CountryData {
   code: string
 }
 
-export function SendMoneyHero({ country }: { country: CountryData }) {
+export function SendMoneyHero({
+  country,
+  onOpenCalculator,
+}: {
+  country: CountryData
+  onOpenCalculator?: () => void
+}) {
   const { isAuthenticated } = useAuth()
   const router = useRouter()
 
   const handleStartTransfer = (e: React.MouseEvent) => {
     if (!isAuthenticated) {
       e.preventDefault()
-      router.push(`/login?redirect=/send/${country.code || country.name.toLowerCase()}`)
+      if (onOpenCalculator) {
+        onOpenCalculator()
+      } else {
+        router.push(`/login?redirect=/send/${country.code || country.name.toLowerCase()}`)
+      }
     }
   }
 
@@ -48,7 +58,7 @@ export function SendMoneyHero({ country }: { country: CountryData }) {
             <span className="text-sm font-medium text-slate-400 ml-2">Excellent</span>
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-black mb-8 leading-[1.05] tracking-tight">
+          <h1 className="md:text-7xl !text-[3.5rem] font-black mb-8 leading-[1.05] tracking-tight">
             Send money to <br />
             {country.name} <br />
             by <span className="text-[#00b09b]">WhatsApp</span>

@@ -1,9 +1,22 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Lexend } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 
-const lexend = Lexend({ subsets: ["latin"], variable: "--font-sans" })
+const plain = localFont({
+  src: [
+    { path: "../public/fonts/Plain-Light.otf", weight: "300", style: "normal" },
+    { path: "../public/fonts/Plain-Regular.otf", weight: "400", style: "normal" },
+    { path: "../public/fonts/Plain-Medium.otf", weight: "500", style: "normal" },
+    { path: "../public/fonts/Plain-Bold.otf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-plain",
+})
+
+const impact = localFont({
+  src: "../public/fonts/Impact.ttf",
+  variable: "--font-impact",
+})
 
 export const metadata: Metadata = {
   title: "Money transfers in seconds from WhatsApp - Glaxier Money",
@@ -21,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${lexend.variable} font-sans antialiased`}>
+      <body className={`${plain.variable} ${impact.variable} font-sans antialiased`}>
         <AuthProvider>{children}</AuthProvider>
         <Toaster />
       </body>

@@ -25,6 +25,9 @@ interface CountryStore {
   isLoading: boolean
   error: string | null
 
+  isInteracting: boolean
+  setIsInteracting: (isInteracting: boolean) => void
+
   fetchDestCountries: () => Promise<void>
   fetchSendingCountries: () => Promise<void>
 }
@@ -54,6 +57,8 @@ export const useCountryStore = create<CountryStore>((set) => ({
   sendingCountries: fallbackSendingCountries,
   isLoading: false,
   error: null,
+  isInteracting: false,
+  setIsInteracting: (isInteracting: boolean) => set({ isInteracting: isInteracting }),
 
   fetchDestCountries: async () => {
     set({ isLoading: true, error: null })

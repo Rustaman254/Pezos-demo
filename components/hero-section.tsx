@@ -21,30 +21,33 @@ export function HeroSection() {
   const [currentCountryIndex, setCurrentCountryIndex] = useState(0)
   const [mounted, setMounted] = useState(false)
   const [animationState, setAnimationState] = useState<'entering' | 'exiting' | 'stable'>('stable')
-  const { setCountryIndex, destCountries } = useCountryStore()
+  const { setCountryIndex, destCountries, isInteracting } = useCountryStore()
 
   useEffect(() => {
     setMounted(true)
     const interval = setInterval(() => {
-      setAnimationState('exiting')
+      // Skip rotation if user is interacting with the calculator
+      if (isInteracting) return
+
+      setAnimationState("exiting")
 
       setTimeout(() => {
         setCurrentCountryIndex((prev) => {
           const nextIndex = (prev + 1) % countries.length
           // Try to sync with store if possible, but keep local state for hero visuals
-          const storeIndex = destCountries.findIndex(c => c.code === countries[nextIndex].code)
+          const storeIndex = destCountries.findIndex((c) => c.code === countries[nextIndex].code)
           if (storeIndex !== -1) setCountryIndex(storeIndex)
           return nextIndex
         })
-        setAnimationState('entering')
+        setAnimationState("entering")
 
         setTimeout(() => {
-          setAnimationState('stable')
+          setAnimationState("stable")
         }, 500)
       }, 500)
     }, 4000)
     return () => clearInterval(interval)
-  }, [setCountryIndex, destCountries])
+  }, [setCountryIndex, destCountries, isInteracting])
 
   if (!mounted) {
     return null

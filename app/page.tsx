@@ -30,7 +30,7 @@ export default function Page() {
   return (
     <main className="min-h-screen bg-[#fcfcfc] font-sans selection:bg-felix-cyan selection:text-felix-dark">
       <TopBanner onOpenCalculator={() => setIsCalculatorOpen(true)} />
-      <Navbar />
+      <Navbar onOpenCalculator={() => setIsCalculatorOpen(true)} />
       <HeroSection />
 
       <div className="w-full md:w-[95%] mx-auto flex flex-col gap-0 md:my-16 bg-white relative z-10 overflow-hidden rounded-[4rem]">

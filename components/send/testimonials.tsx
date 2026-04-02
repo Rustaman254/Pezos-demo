@@ -26,11 +26,11 @@ export function TestimonialsSection() {
       image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop"
     },
     {
-        name: "Elena P.",
-        stars: 5,
-        content: "Muy confiable, mi dinero llega en segundos. Recomendado 100%.",
-        type: "Enviado a México",
-        image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop"
+      name: "Elena P.",
+      stars: 5,
+      content: "Muy confiable, mi dinero llega en segundos. Recomendado 100%.",
+      type: "Enviado a México",
+      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop"
     }
   ]
 
@@ -51,8 +51,8 @@ export function TestimonialsSection() {
               </div>
               <p className="text-sm font-bold text-[#003b2f] mb-6">"{t.content}"</p>
               <div className="flex items-center gap-3">
-                <img 
-                  src={t.image} 
+                <img
+                  src={t.image}
                   alt={t.name}
                   className="w-12 h-12 rounded-full object-cover flex-shrink-0"
                 />
