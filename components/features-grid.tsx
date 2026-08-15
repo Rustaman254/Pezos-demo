@@ -51,7 +51,7 @@ export function FeaturesGrid({ onOpenCalculator }: FeaturesGridProps) {
         {/* Row 2: Speed + WhatsApp */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
           <div className="lg:col-span-2 bg-white rounded-3xl p-10 flex flex-col justify-between border border-slate-100 relative overflow-hidden group hover:shadow-lg transition-shadow">
-            <div>
+            <div className="relative z-10 w-full md:w-3/4">
               <h3 className="text-3xl font-black text-slate-900 mb-4 font-serif-heading">
                 Your money
                 <br />
@@ -63,7 +63,7 @@ export function FeaturesGrid({ onOpenCalculator }: FeaturesGridProps) {
                 Like magic, your deposits are immediately reflected in the beneficiary's account
               </p>
             </div>
-            <div className="mt-8">
+            <div className="mt-8 relative z-10">
               <Button
                 onClick={onOpenCalculator}
                 variant="secondary"
@@ -72,10 +72,9 @@ export function FeaturesGrid({ onOpenCalculator }: FeaturesGridProps) {
                 Start free transaction
               </Button>
             </div>
-            {/* Decorative Money Bag */}
-            <div className="absolute -right-8 bottom-8 w-40 h-40 bg-yellow-300 rounded-full blur-3xl opacity-20" />
-            <div className="absolute right-4 bottom-4 text-8xl opacity-20 rotate-12 transition-transform group-hover:scale-110 duration-500">
-              💰
+            {/* Top Right Decorative Image */}
+            <div className="absolute top-6 right-2 md:-right-2 w-32 h-32 md:w-48 md:h-48 transition-transform group-hover:scale-105 duration-500">
+              <img src="/images/money-transfer-phones.png" alt="Money transfer" className="w-full h-full object-contain" />
             </div>
           </div>
 
@@ -133,8 +132,10 @@ export function FeaturesGrid({ onOpenCalculator }: FeaturesGridProps) {
                 Start free transaction
               </Button>
             </div>
-            <div className="w-full md:w-1/2 mt-8 md:mt-0 flex justify-center">
-              <div className="text-9xl transition-transform group-hover:scale-110 duration-500">🏪</div>
+            <div className="w-full md:w-1/2 mt-8 md:mt-0 flex justify-center relative">
+              <div className="w-48 h-48 md:w-64 md:h-64 transition-transform group-hover:scale-105 duration-500">
+                <img src="/images/support-24-7.png" alt="24/7 Support" className="w-full h-full object-contain" />
+              </div>
             </div>
           </div>
 
@@ -155,8 +156,10 @@ export function FeaturesGrid({ onOpenCalculator }: FeaturesGridProps) {
                 Start free transaction
               </Button>
             </div>
-            <div className="w-full md:w-1/2 mt-8 md:mt-0 flex justify-center">
-              <div className="text-9xl transition-transform group-hover:scale-110 duration-500">💵</div>
+            <div className="w-full md:w-1/2 mt-8 md:mt-0 flex justify-center relative">
+              <div className="w-48 h-48 md:w-64 md:h-64 transition-transform group-hover:scale-105 duration-500">
+                <img src="/images/pay-as-you-want.png" alt="Pay as you want" className="w-full h-full object-contain" />
+              </div>
             </div>
           </div>
         </div>

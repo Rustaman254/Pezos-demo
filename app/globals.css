@@ -86,7 +86,9 @@
   /* Updated font to Plain, Impact, sans-serif */
   --font-sans: var(--font-plain), var(--font-impact), sans-serif;
   --font-serif: var(--font-plain), var(--font-impact), sans-serif;
-
+  /* Updated font to Saans and Plain */
+  --font-sans: var(--font-saans), sans-serif;
+  --font-serif: var(--font-plain), var(--font-saans), sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

@@ -3,6 +3,17 @@ import type { Metadata } from "next"
 import localFont from "next/font/local"
 import "./globals.css"
 
+const saans = localFont({
+  src: [
+    { path: "../public/fonts/felix/SaansRegular.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/felix/SaansRegularItalic.woff2", weight: "400", style: "italic" },
+    { path: "../public/fonts/felix/SaansMedium.woff2", weight: "500", style: "normal" },
+    { path: "../public/fonts/felix/SaansMediumItalic.woff2", weight: "500", style: "italic" },
+    { path: "../public/fonts/felix/SaansSemiBold.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-saans",
+})
+
 const plain = localFont({
   src: [
     { path: "../public/fonts/Plain-Light.otf", weight: "300", style: "normal" },
@@ -11,11 +22,6 @@ const plain = localFont({
     { path: "../public/fonts/Plain-Bold.otf", weight: "700", style: "normal" },
   ],
   variable: "--font-plain",
-})
-
-const impact = localFont({
-  src: "../public/fonts/Impact.ttf",
-  variable: "--font-impact",
 })
 
 export const metadata: Metadata = {
@@ -34,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${plain.variable} ${impact.variable} font-sans antialiased`}>
+      <body className={`${saans.variable} ${plain.variable} font-sans antialiased`}>
         <AuthProvider>{children}</AuthProvider>
         <Toaster />
       </body>
